@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy Birthday Moxcy</title>
-<meta name="claude:search" content="An interactive birthday page styled as a cozy AI console run by a grey Scottish Fold cat hologram. It has a boot-up terminal with a countdown, a clickable cat, a chaos magic switch that turns the page dark crimson, a team-battler mini-game with a cinematic, an automation log, a wish generator and a birthday card with confetti and music. Warm cream, sage and periwinkle look.">
+<meta name="claude:search" content="An interactive birthday page styled as a cozy AI console run by a grey Scottish Fold cat hologram. It has a boot-up terminal with a countdown, a clickable cat, a chaos magic switch that turns the page dark crimson, a team-battler mini-game with a cinematic, and a birthday card with confetti and music. Warm cream, sage and periwinkle look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -149,21 +149,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .trait b{font-family:"JetBrains Mono",monospace;color:var(--gold)}
 @media(max-width:600px){.cine{aspect-ratio:4/5}.ctrl button{flex:1 1 auto}.shop button .tr{display:none}.shop button{min-height:88px}.shop{gap:6px}.acts button{font-size:14px}}
 
-/* ops */
-.ops .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
-.panel h2{font-size:clamp(24px,3vw,30px);margin-bottom:6px}
-.panel>p{color:var(--dim);margin:0 0 14px}
-.log{list-style:none;margin:0 0 16px;padding:0;font:13.5px/1.5 "JetBrains Mono",monospace}
-.log li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;padding:8px 0;border-top:1px solid var(--line);align-items:center}
-.log code{overflow-wrap:anywhere;color:var(--ink)}
-.log .st{color:var(--dim);white-space:nowrap}
-.log li.done .st{color:var(--good)}.log li.run .st{color:var(--gold)}
-.log .dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.log li.done .dot{background:var(--good)}.log li.run .dot{background:var(--gold)}
-.wish{font:600 18px/1.45 Inter,sans-serif;min-height:110px;padding:16px;border-radius:12px;background:var(--sunk);border:1px solid var(--line);margin-bottom:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
-.note{font-size:13px;color:var(--dim);margin-top:10px;min-height:20px}
 
 /* card */
 .card{background:linear-gradient(160deg,var(--card1),var(--card2))}
@@ -202,10 +188,10 @@ body.chaos .w{opacity:1}
 body.chaos .chaos-btn{background:var(--hot);border-color:var(--hot);color:#fff}
 body.chaos .hero h1{animation:glitch 2.4s steps(2) infinite}
 @keyframes glitch{0%,92%{text-shadow:none;transform:none}94%{text-shadow:3px 0 var(--red),-3px 0 #5ee6eb;transform:translateX(2px)}97%{text-shadow:-2px 0 var(--red),2px 0 #5ee6eb;transform:translateX(-2px)}}
-.hero,.game,.panel,.cab,.count div,.term,.card,.tabs,.snd,.screen,.arena,footer{transition-property:background-color,border-color,color;transition-duration:.6s}
+.hero,.game,.cab,.count div,.term,.card,.tabs,.snd,.screen,.arena,footer{transition-property:background-color,border-color,color;transition-duration:.6s}
 
 @media(max-width:860px){
- .hero .wrap,.game .wrap,.ops .wrap,.card .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap,.game .wrap,.card .wrap{grid-template-columns:minmax(0,1fr)}
  .holo{order:-1;max-width:420px}
  .hero .copy{order:0}
  .stamp{width:min(70%,240px)}
@@ -393,24 +379,6 @@ body.chaos .hero h1{animation:glitch 2.4s steps(2) infinite}
    </div>
    <p class="info" id="info" aria-live="polite">Tap a card to buy it. Tap a unit, then a hex or bench slot, to move it.</p>
    <div class="traits" id="traits"></div>
-  </div>
- </div>
-</section>
-
-<section class="ops band" aria-label="Automations">
- <div class="wrap">
-  <div class="panel">
-   <h2>Birthday pipeline</h2>
-   <p>Every job Rosie scheduled for today, fully automated.</p>
-   <ul class="log" id="log"></ul>
-   <button id="runBtn">Re-run pipeline</button>
-  </div>
-  <div class="panel">
-   <h2>Ask Rosie AI</h2>
-   <p>Model: rosie-purr-v11, fine-tuned on naps.</p>
-   <div class="wish" id="wish" aria-live="polite">Press generate and Rosie will write you a wish.</div>
-   <div class="row"><button class="hot" id="genBtn">Generate wish</button><button id="copyBtn">Copy</button></div>
-   <div class="note" id="note"></div>
   </div>
  </div>
 </section>
@@ -702,32 +670,8 @@ rosie.addEventListener('click',pet);
 rosie.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pet()}});
 setInterval(()=>{if(!document.hidden){rosie.classList.remove('blink');void rosie.getBBox();rosie.classList.add('blink')}},5200);
 
-/* pipeline log */
-const jobs=[['fetch cake --flavour=best','12ms'],['train rosie-purr-v11 --epochs=naps','3.2s'],['deploy wishes --to='+to,'0.4s'],['cron "0 3 * * *" zoomies','scheduled'],['chaos_magic --reality=rewrite','unstable'],['aram.queue --mode=mayhem --main=yuumi','in queue'],['git commit -m "level up: age++"','shipped']];
-const log=$('log');let runId=0;
-function runLog(){
- const id=++runId;
- log.innerHTML='';
- const lis=jobs.map(([c])=>{const li=document.createElement('li');const dot=document.createElement('span');dot.className='dot';const code=document.createElement('code');code.textContent=c;const st=document.createElement('span');st.className='st';st.textContent='queued';li.append(dot,code,st);log.append(li);return li});
- lis.forEach((li,i)=>{
-  const t0=RM?0:i*520;
-  setTimeout(()=>{if(id!==runId)return;li.className='run';li.lastChild.textContent='running'},t0);
-  setTimeout(()=>{if(id!==runId)return;li.className='done';li.lastChild.textContent=jobs[i][1]},t0+(RM?0:480));
- });
-}
-runLog();$('runBtn').addEventListener('click',runLog);
-
-/* wish generator */
-const A=['May your year be','Wishing you a year','Here is to a year'],
- B=['full of prismatic augments','with zero lag and infinite zoomies','where every automation runs first try','as powerful as chaos magic','with more Rosie cuddles than tokens in a context window','where your Yuumi never gets left behind'],
- C=['and a cake that respawns.','and a cat who finally lets you sleep in.','and a future that feels like sci-fi.','and a win on the bridge every single night.','and reality bending exactly how you want it.'];
+/* tiny random pick, shared by the confetti */
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-let lastWish='';
-$('genBtn').addEventListener('click',()=>{lastWish=`${pick(A)} ${pick(B)}, ${pick(C)} Happy birthday, ${to}!`;$('wish').textContent=lastWish;$('note').textContent=''});
-$('copyBtn').addEventListener('click',async()=>{
- const t=lastWish||$('wish').textContent;
- try{await navigator.clipboard.writeText(t);$('note').textContent='Copied.'}catch(e){$('note').textContent='Copy is blocked here. Select the text instead.'}
-});
 
 /* ---------- FX layer: confetti + chaos particles ---------- */
 const fx=$('fx'),fc=fx.getContext('2d');let FW=0,FH=0,parts=[],fxOn=false,chaos=false,ptr={x:-99,y:-99};
