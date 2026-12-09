@@ -121,6 +121,12 @@ footer{padding:22px max(5vw,16px);color:var(--dim);font-size:13px;text-align:cen
 .snd button{width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:12px;background:transparent;border-color:transparent;position:relative}
 .snd button:hover{background:rgba(255,255,255,.06);border-color:transparent}
 .snd svg{width:20px;height:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vol{display:flex;align-items:center;min-height:44px;padding:0 6px;cursor:pointer}
+.vol input{-webkit-appearance:none;appearance:none;width:clamp(72px,18vw,110px);height:6px;margin:0;border-radius:3px;cursor:pointer;background:linear-gradient(90deg,var(--cyan) var(--p,40%),#3a3347 var(--p,40%))}
+.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.vol input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.vol input:focus-visible{outline:2px solid var(--cyan);outline-offset:6px}
 .snd button[aria-pressed=false]{opacity:.5}
 .snd button[aria-pressed=false]::after{content:"";position:absolute;width:26px;height:2px;border-radius:2px;background:var(--ink);transform:rotate(-45deg)}
 
@@ -152,6 +158,7 @@ body.chaos{--cyan:#ff7aa0}
 
 <div class="snd" role="group" aria-label="Sound controls">
  <button id="musBtn" aria-pressed="true" aria-label="Background music" title="Music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+ <label class="vol" for="vol" title="Music volume"><span class="sr">Music volume</span><input type="range" id="vol" min="0" max="100" step="1" value="40"></label>
  <button id="sfxBtn" aria-pressed="true" aria-label="Sound effects" title="Sound effects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
 </div>
 
@@ -314,7 +321,7 @@ body.chaos{--cyan:#ff7aa0}
    <h2 id="ct">Happy birthday, <span id="toName2">Moxcy</span></h2>
    <p class="msg" id="msg">Another year of being one of the closest people to my heart. And as of late, that place is really hard to be in, you've helped me through so much that I can't even put into words how much I appreciate everything you've done. But not just that, you're also an insanely fun person to be with, I love hanging out with you, bantering with you, watching with you, playing with you, I don't care what's the activity as long as its with you, I always try to include you in everything I enjoy doing cause everything is better with you. I love you so much and I really hope you have an amazing birthday. &lt;3</p>
    <p class="sig">From <span id="fromName">Scpy</span></p>
-   <button id="confBtn">Throw confetti</button>
+   <div class="row"><button id="confBtn">Throw confetti</button><button id="songBtn" aria-pressed="false">Play our song</button></div>
   </div>
   <div class="stamp num" aria-hidden="true"><div>11.12<small>level up</small></div></div>
  </div>
@@ -330,14 +337,18 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 /* ---------- AUDIO: everything synthesized, every sound has 6+ variants ---------- */
-const AU={c:null,sfx:null,mus:null,noise:null,sfxOn:store.get('rosie-sfx')!=='0',musOn:store.get('rosie-mus')!=='0',last:{}};
+const storedVol=parseInt(store.get('rosie-vol'),10);
+const AU={c:null,sfx:null,mus:null,bus:null,noise:null,sfxOn:store.get('rosie-sfx')!=='0',musOn:store.get('rosie-mus')!=='0',vol:Number.isFinite(storedVol)?Math.max(0,Math.min(100,storedVol)):40,last:{}};
+/* slider 0-100 -> gain; squared so the low end stays gentle (40 -> .32, 100 -> 2) */
+const volGain=v=>2*(v/100)**2;
 function ac(){
  if(!AU.c){
   const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
   try{AU.c=new C()}catch(e){return null}
   const comp=AU.c.createDynamicsCompressor();comp.connect(AU.c.destination);
   AU.sfx=AU.c.createGain();AU.sfx.gain.value=AU.sfxOn?.55:0;AU.sfx.connect(comp);
-  AU.mus=AU.c.createGain();AU.mus.gain.value=0;AU.mus.connect(comp);
+  AU.bus=AU.c.createGain();AU.bus.gain.value=volGain(AU.vol);AU.bus.connect(comp);
+  AU.mus=AU.c.createGain();AU.mus.gain.value=0;AU.mus.connect(AU.bus);
   const b=AU.c.createBuffer(1,AU.c.sampleRate*2,AU.c.sampleRate),d=b.getChannelData(0);
   for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   AU.noise=b;
@@ -460,7 +471,7 @@ function crackle(){
  s.buffer=b;s.loop=true;f.type='highpass';f.frequency.value=1200;g.gain.value=.25;s.connect(f);f.connect(g);g.connect(AU.mus);s.start();M.crk=s;
 }
 function musStart(){
- const c=ac();if(!c||M.timer)return;
+ const c=ac();if(!c||M.timer||S.state==='playing')return;
  newSection();M.step=0;M.bar=0;M.next=c.currentTime+.15;M.timer=setInterval(musTick,60);musTick();crackle();
  AU.mus.gain.cancelScheduledValues(c.currentTime);AU.mus.gain.setTargetAtTime(.22,c.currentTime,1.2);
 }
@@ -469,16 +480,66 @@ function musStop(){
  AU.mus.gain.cancelScheduledValues(c.currentTime);AU.mus.gain.setTargetAtTime(0,c.currentTime,.25);
  clearInterval(M.timer);M.timer=null;if(M.crk){try{M.crk.stop(c.currentTime+1.2)}catch(e){}M.crk=null}
 }
-function setMus(on){AU.musOn=on;store.set('rosie-mus',on?'1':'0');$('musBtn').setAttribute('aria-pressed',on);on?musStart():musStop()}
+/* recorded audio (your files) routed through Web Audio so volume works everywhere, iPhone included */
+function wire(el,dest,level){
+ if(el._g)return true;const c=ac();if(!c)return false;
+ try{const s=c.createMediaElementSource(el),g=c.createGain();g.gain.value=level;s.connect(g);g.connect(dest);el._g=g}
+ catch(e){el.volume=Math.min(1,level)}
+ return true;
+}
+const CLIP={el:new Audio('audio/no-more-mutants.mp3'),ok:true};
+CLIP.el.preload='auto';CLIP.el.addEventListener('error',()=>{CLIP.ok=false});
+function playClip(){
+ if(!CLIP.ok||!wire(CLIP.el,AU.sfx,.9))return false;
+ CLIP.el.currentTime=0;const p=CLIP.el.play();if(p)p.catch(()=>{});return true;
+}
+/* "Housewife": idle | playing | paused (by button) | held (music muted) | blocked (no gesture yet) | done | failed */
+const S={el:new Audio('audio/housewife.mp3'),state:'idle',hid:false};
+S.el.preload='metadata';
+S.el.addEventListener('ended',()=>{S.state='done';songUI();if(AU.musOn)musStart()});
+S.el.addEventListener('error',()=>{const was=S.state;S.state='failed';songUI();if(was==='playing'&&AU.musOn)musStart()});
+function songUI(){
+ const b=$('songBtn');if(!b)return;
+ b.hidden=S.state==='failed';
+ b.textContent=S.state==='playing'?'Pause our song':(S.state==='paused'||S.state==='held')?'Resume our song':'Play our song';
+ b.setAttribute('aria-pressed',S.state==='playing');
+}
+function songPlay(){
+ if(S.state==='failed'||!wire(S.el,AU.bus,.45))return;
+ if(S.state==='done')S.el.currentTime=0;
+ musStop();S.state='playing';songUI();
+ const p=S.el.play();
+ if(p)p.catch(()=>{if(S.state!=='playing')return;S.state='blocked';songUI();if(AU.musOn)musStart()});
+}
+function songPause(st){S.el.pause();S.state=st;songUI()}
+function setMus(on){
+ AU.musOn=on;store.set('rosie-mus',on?'1':'0');$('musBtn').setAttribute('aria-pressed',on);
+ if(on){if(S.state==='held')songPlay();else musStart()}
+ else{musStop();if(S.state==='playing')songPause('held')}
+}
+function setVol(v){
+ AU.vol=v;store.set('rosie-vol',String(v));
+ const r=$('vol');r.value=v;r.style.setProperty('--p',v+'%');r.setAttribute('aria-valuetext',v+'%');
+ if(AU.bus)AU.bus.gain.setTargetAtTime(volGain(v),AU.c.currentTime,.03);
+}
+setVol(AU.vol);
+$('vol').addEventListener('input',e=>setVol(+e.target.value));
 function setSfx(on){AU.sfxOn=on;store.set('rosie-sfx',on?'1':'0');$('sfxBtn').setAttribute('aria-pressed',on);if(ac())AU.sfx.gain.setTargetAtTime(on?.55:0,AU.c.currentTime,.05)}
 $('musBtn').setAttribute('aria-pressed',AU.musOn);$('sfxBtn').setAttribute('aria-pressed',AU.sfxOn);
 $('musBtn').addEventListener('click',()=>setMus(!AU.musOn));
 $('sfxBtn').addEventListener('click',()=>setSfx(!AU.sfxOn));
 /* browsers only allow sound after the first interaction */
 const UNLOCK=['pointerdown','keydown','click','touchend'];
-const unlock=()=>{const c=ac();if(!c)return;if(AU.musOn)musStart();if(c.state==='running')UNLOCK.forEach(ev=>removeEventListener(ev,unlock,true))};
+const unlock=()=>{
+ const c=ac();if(!c)return;
+ if(AU.musOn){if(S.state==='blocked')songPlay();else musStart()}
+ if(c.state==='running'&&S.state!=='blocked')UNLOCK.forEach(ev=>removeEventListener(ev,unlock,true));
+};
 UNLOCK.forEach(ev=>addEventListener(ev,unlock,true));
-document.addEventListener('visibilitychange',()=>{if(!AU.c)return;if(document.hidden)AU.c.suspend().catch(()=>{});else AU.c.resume().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){if(S.state==='playing'){S.el.pause();S.hid=true}if(AU.c)AU.c.suspend().catch(()=>{})}
+ else{if(AU.c)AU.c.resume().catch(()=>{});if(S.hid){S.hid=false;if(S.state==='playing')S.el.play().catch(()=>{})}}
+});
 
 /* personalise via ?to=&from=&msg= (text only) */
 const q=new URLSearchParams(location.search);
@@ -619,15 +680,23 @@ function confetti(){
  fxStart();
 }
 /* auto-confetti the first time the card scrolls into view */
-const ioCard=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ioCard.disconnect();confetti()}},{threshold:.45});
+const ioCard=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ioCard.disconnect();confetti();if(AU.musOn&&S.state==='idle')songPlay()}},{threshold:.45});
 ioCard.observe(document.querySelector('.card'));
+$('songBtn').addEventListener('click',()=>{
+ if(S.state==='playing'){songPause('paused');if(AU.musOn)musStart();return}
+ if(!AU.musOn){AU.musOn=true;store.set('rosie-mus','1');$('musBtn').setAttribute('aria-pressed',true)}
+ songPlay();
+});
+songUI();
 $('confBtn').addEventListener('click',confetti);
 addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY},{passive:true});
 $('chaosBtn').addEventListener('click',e=>{
  chaos=!chaos;document.body.classList.toggle('chaos',chaos);
  e.currentTarget.textContent='Chaos magic: '+(chaos?'on':'off');e.currentTarget.setAttribute('aria-pressed',chaos);
- sfx(CHAOS,'chaos',chaos);
+ /* turning chaos on plays "No more mutants" (falls back to a synth swell if the clip can't load) */
+ if(!(chaos&&AU.sfxOn&&ac()&&playClip()))sfx(CHAOS,'chaos',chaos);
  rosie.setAttribute('aria-label',chaos?'Pet Rosie, now in her Scarlet Witch outfit':'Pet Rosie');
+ if(G.st!=='run')draw();
  if(chaos&&!RM){ptr={x:FW/2,y:FH/2};fxStart()}
 });
 
@@ -710,11 +779,26 @@ function over(){
 function cat(x,y,s,hurt){
  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
  if(hurt&&Math.floor(G.hurt*12)%2)ctx.globalAlpha=.4;
+ const wanda=chaos;
+ if(wanda){
+  /* scarlet aura + cape behind her */
+  const au=ctx.createRadialGradient(0,2,6,0,2,44);au.addColorStop(0,'rgba(255,46,95,.5)');au.addColorStop(1,'rgba(255,46,95,0)');
+  ctx.fillStyle=au;ctx.beginPath();ctx.arc(0,2,44,0,7);ctx.fill();
+  ctx.fillStyle='#8a0f2c';ctx.beginPath();ctx.moveTo(-15,2);ctx.quadraticCurveTo(-27,16,-30,28);ctx.quadraticCurveTo(-15,24,0,29);ctx.quadraticCurveTo(15,24,30,28);ctx.quadraticCurveTo(27,16,15,2);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#c8173d';[-1,1].forEach(k=>{ctx.beginPath();ctx.moveTo(k*10,4);ctx.lineTo(k*25,-14);ctx.lineTo(k*16,6);ctx.closePath();ctx.fill()});
+ }
  ctx.fillStyle='#8d94a1';ctx.beginPath();ctx.ellipse(18,8,6,14,.6,0,7);ctx.fill();
  ctx.fillStyle='#aab0bb';ctx.beginPath();ctx.ellipse(0,10,20,13,0,0,7);ctx.fill();
+ if(wanda){ctx.fillStyle='#c8173d';ctx.beginPath();ctx.moveTo(-10,6);ctx.lineTo(10,6);ctx.lineTo(0,19);ctx.closePath();ctx.fill()}
  ctx.fillStyle='#8f96a3';[-1,1].forEach(k=>{ctx.beginPath();ctx.moveTo(k*15,-12);ctx.quadraticCurveTo(k*14,-24,k*4,-21);ctx.quadraticCurveTo(k*10,-17,k*11,-10);ctx.fill()});
  ctx.fillStyle='#bfc4cd';ctx.beginPath();ctx.ellipse(0,-6,18,16,0,0,7);ctx.fill();
- ctx.fillStyle='#e3a03a';ctx.beginPath();ctx.arc(-7,-7,5,0,7);ctx.arc(7,-7,5,0,7);ctx.fill();
+ if(wanda){
+  /* headpiece: tall centre spike, two side spikes */
+  ctx.fillStyle='#e0103a';ctx.strokeStyle='#ff6b8e';ctx.lineWidth=1;ctx.beginPath();
+  ctx.moveTo(-13,-15);ctx.lineTo(-10,-28);ctx.lineTo(-5,-19);ctx.lineTo(0,-36);ctx.lineTo(5,-19);ctx.lineTo(10,-28);ctx.lineTo(13,-15);ctx.quadraticCurveTo(0,-20,-13,-15);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#ffb3c6';ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(2,-19);ctx.lineTo(0,-16.5);ctx.lineTo(-2,-19);ctx.closePath();ctx.fill();
+ }
+ ctx.fillStyle=wanda?'#ff2e5f':'#e3a03a';ctx.beginPath();ctx.arc(-7,-7,5,0,7);ctx.arc(7,-7,5,0,7);ctx.fill();
  ctx.fillStyle='#1a1420';ctx.beginPath();ctx.ellipse(-7,-7,2,3.6,0,0,7);ctx.ellipse(7,-7,2,3.6,0,0,7);ctx.fill();
  ctx.fillStyle='#e58a9c';ctx.beginPath();ctx.moveTo(-2.5,0);ctx.lineTo(2.5,0);ctx.lineTo(0,2.5);ctx.fill();
  ctx.restore();
