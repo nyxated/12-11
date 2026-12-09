@@ -10,6 +10,8 @@ const TAU=Math.PI*2,SQ3=Math.sqrt(3);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* the finisher text is set in Chakra Petch, which the cozy theme never uses in the page itself, so ask for it up front */
+try{if(document.fonts)document.fonts.load('700 20px "Chakra Petch"')}catch(e){}
 const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
 const hash=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};
 /* older Safari has no roundRect */
@@ -90,6 +92,32 @@ function drawPlayer(c,x,y,u,hit){
  line(c,-u*.25,-u*.22,u*.25,-u*.22,ch?'#ff4d6d':'#bfeaff',Math.max(2,u*.12));
  poly(c,[[-u*.7,u*.9],[-u*.45,u*.2],[-u*.2,u*.9]],ch?'#2c3039':'#6678cc');poly(c,[[u*.7,u*.9],[u*.45,u*.2],[u*.2,u*.9]],ch?'#2c3039':'#6678cc');
  c.restore();
+}
+
+/* "EZ": the taunt that slams in the moment Scpy is eliminated. age = seconds since the kill:
+   it lands from 3x size with a shockwave ring, settles, then breathes. Reduced motion gets it static. */
+function drawEZ(c,cx,cy,size,age){
+ if(age<0)return;
+ const slam=.34,pop=!R.RM&&age<slam;
+ const sc=pop?1+2.2*Math.pow(1-age/slam,2):1;
+ const breathe=R.RM||age<slam?0:Math.sin((age-slam)*4.2)*.03;
+ c.save();
+ if(!R.RM&&age<.55){const p=age/.55;c.globalAlpha=(1-p)*.8;c.strokeStyle='#ffd0dc';c.lineWidth=Math.max(2,size*.08*(1-p));c.beginPath();c.arc(cx,cy,size*(.4+p*2.1),0,TAU);c.stroke()}
+ c.globalAlpha=R.RM?1:Math.min(1,age/.07);
+ c.translate(cx,cy);c.rotate(-.09);c.scale(sc*(1+breathe),sc*(1+breathe));
+ c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+ c.font=`700 ${size}px "Chakra Petch",sans-serif`;
+ c.shadowColor='rgba(255,46,95,.95)';c.shadowBlur=size*.5;
+ c.lineWidth=size*.2;c.strokeStyle='#4a0720';c.strokeText('EZ',0,0);
+ c.shadowBlur=0;
+ const g=c.createLinearGradient(0,-size*.5,0,size*.5);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#ffb3c6');
+ c.fillStyle=g;c.fillText('EZ',0,0);
+ c.restore();
+}
+/* where EZ sits: centred in the free band between the top strip and the crown of Rosie's headpiece */
+function ezBand(s,top,rosieY,ru){
+ const bot=rosieY-2*ru-s*.1,band=Math.max(s*1.2,bot-top);
+ return[top+band/2,Math.min(s*1.9,band*.8)];
 }
 
 /* original roster art */
@@ -287,6 +315,7 @@ function cDraw(){
   if(t>30.2&&t<31.4){c.globalCompositeOperation='lighter';[14,8,3].forEach((w,i)=>line(c,rx,ry-ru*.3,pX,pY,['rgba(255,46,95,.25)','rgba(255,46,95,.6)','#ffd0dc'][i],w*(s/30)));c.globalCompositeOperation='source-over'}
   if(t>31){const p=(t-31)/1.6;if(p<1)for(let i=0;i<22;i++){const a=hash(i,3)*TAU,d=p*s*(2+hash(i,5)*3);c.save();c.globalAlpha=1-p;c.strokeStyle=i%3?'#ff2e5f':'#ffb3c6';c.lineWidth=2;hexP(c,pX+Math.cos(a)*d,pY+Math.sin(a)*d,s*.18);c.stroke();c.restore()}}
   drawRosie(c,rx,ry,ru,true);
+  if(t>=31){const[ey,es]=ezBand(s,pY+s*.55,cy,ru);drawEZ(c,W/2,ey,es,t-31)}
   if(t>31.6&&t<35){c.fillStyle='#ffd0dc';c.textAlign='center';c.font=`700 ${Math.max(16,s*.5)}px "Chakra Petch",sans-serif`;const w=c.measureText('Scpy has been rewritten.').width;if(w>W*.9)c.font=`700 ${Math.max(16,s*.5)*W*.9/w}px "Chakra Petch",sans-serif`;c.fillText('Scpy has been rewritten.',W/2,pY+s*.2)}
  }
  /* titles: sized to fit the width, on a plate so they read over the board */
@@ -695,6 +724,7 @@ function bDraw(dt=0){
   if(t>2.4&&t<3.4){c.globalCompositeOperation='lighter';[14,8,3].forEach((w,i)=>line(c,rx,ry-ru*.3,px,py,['rgba(255,46,95,.25)','rgba(255,46,95,.6)','#ffd0dc'][i],w*(s/30)));c.globalCompositeOperation='source-over'}
   if(t>3.1){const p=(t-3.1)/1.4;if(p<1)for(let i=0;i<22;i++){const a=hash(i,3)*TAU,d=p*s*(2+hash(i,5)*3);c.save();c.globalAlpha=1-p;c.strokeStyle=i%3?'#ff2e5f':'#ffb3c6';c.lineWidth=2;hexP(c,px+Math.cos(a)*d,py+Math.sin(a)*d,s*.18);c.stroke();c.restore()}}
   drawRosie(c,rx,ry,ru,true);
+  if(t>=3.1){const[ey,es]=ezBand(s,s*.5,cy,ru);drawEZ(c,cx,ey,es,t-3.1)}
  }else drawRosie(c,rx0,ry0,s*.5,R.chaos);
  c.textAlign='left';c.fillStyle=P().ink;c.font=`600 13px Inter,sans-serif`;c.textBaseline='middle';
  if(!fin)c.fillText('Rosie',rx0+s*.75,ry0);
@@ -709,14 +739,15 @@ function bLoop(now){
  if(B.phase==='finale'&&B.fin){
   B.fin.t+=dt;const t=B.fin.t,q=B.fin.cued;
   if(t>2.4&&!q.beam){q.beam=1;page('RIDE')}
-  if(t>3.1&&!q.boom){q.boom=1;page('HIT');page('POP');B.rhp=0;render()}
-  if(t>4.7&&!q.win){q.win=1;snd('win');R.confetti();
+  if(t>3.1&&!q.boom){q.boom=1;page('HIT');page('POP');B.rhp=0;render();say('<b>EZ.</b> Scpy has been eliminated.')}
+  /* the victory screen waits 2.8s after the kill so EZ gets its moment */
+  if(t>5.9&&!q.win){q.win=1;snd('win');R.confetti();
    B.phase='over';$('bfT').textContent='Victory!';
    $('bfP').textContent=`Rosie rewrote Scpy in ${B.round} rounds with ${B.hp} health left. Happy birthday, ${(document.getElementById('toName')||{}).textContent||'Moxcy'}!`;
    $('bfStart').textContent='Play again';$('bfOv').hidden=false}
  }
  bDraw(dt);
- if(B.phase==='fight'||B.phase==='result'||(B.phase==='over'&&B.fin&&B.fin.t<6)||B.phase==='finale'){if(B.phase==='over'&&B.fin)B.fin.t+=dt;requestAnimationFrame(bLoop)}else B.anim=false;
+ if(B.phase==='fight'||B.phase==='result'||(B.phase==='over'&&B.fin&&B.fin.t<8)||B.phase==='finale'){if(B.phase==='over'&&B.fin)B.fin.t+=dt;requestAnimationFrame(bLoop)}else B.anim=false;
 }
 
 /* ---------- UI ---------- */
