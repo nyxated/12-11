@@ -66,19 +66,31 @@ function drawRosie(c,x,y,u,wanda){
   c.fillStyle='#8a0f2c';c.beginPath();c.moveTo(-15,2);c.quadraticCurveTo(-27,16,-30,28);c.quadraticCurveTo(-15,24,0,29);c.quadraticCurveTo(15,24,30,28);c.quadraticCurveTo(27,16,15,2);c.closePath();c.fill();
   c.fillStyle='#c8173d';[-1,1].forEach(k=>{c.beginPath();c.moveTo(k*10,4);c.lineTo(k*25,-14);c.lineTo(k*16,6);c.closePath();c.fill()});
  }
- ell(c,18,8,6,14,'#8d94a1');
- ell(c,0,10,20,13,'#aab0bb');
+ /* Rosie's real colouring: warm cream-grey coat, white chest and muzzle, blue-grey mask, ears, paws and tail */
+ ell(c,18,8,6,14,'#6f7385');
+ ell(c,0,10,20,13,'#d3cbc4');
+ ell(c,0,14,12,8,'#f4efe8');
+ ell(c,-9,19,4.8,5,'#bfc0cb');ell(c,9,19,4.8,5,'#bfc0cb');
+ ell(c,-9,22,5.4,3,'#a2a4b3');ell(c,9,22,5.4,3,'#a2a4b3');
  if(wanda)poly(c,[[-10,6],[10,6],[0,19]],'#c8173d');
- c.fillStyle='#8f96a3';[-1,1].forEach(k=>{c.beginPath();c.moveTo(k*15,-12);c.quadraticCurveTo(k*14,-24,k*4,-21);c.quadraticCurveTo(k*10,-17,k*11,-10);c.fill()});
- ell(c,0,-6,18,16,'#bfc4cd');
+ c.fillStyle='#6f7385';[-1,1].forEach(k=>{c.beginPath();c.moveTo(k*15,-12);c.quadraticCurveTo(k*14,-24,k*4,-21);c.quadraticCurveTo(k*10,-17,k*11,-10);c.fill()});
+ ell(c,-14,-1,5,4.5,'#efe9e1');ell(c,14,-1,5,4.5,'#efe9e1');
+ ell(c,0,-6,18,16,'#d6cfc8');
+ ell(c,0,-14,13,6,'rgba(169,172,186,.6)');
+ c.strokeStyle='#7f8394';c.lineWidth=.9;c.lineCap='round';[[0,-21,0,-14],[-4,-20.5,-3.2,-14],[4,-20.5,3.2,-14]].forEach(([a,b,d,e])=>{c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.stroke()});
+ ell(c,-7,-6.5,8,7,'#8a8e9e');ell(c,7,-6.5,8,7,'#8a8e9e');
+ poly(c,[[-2.8,-9],[2.8,-9],[3.6,0],[-3.6,0]],'#8a8e9e');
+ ell(c,-8.5,2,6.5,4.2,'#f2ede6');ell(c,8.5,2,6.5,4.2,'#f2ede6');
+ ell(c,0,4.6,7.5,4.2,'#f5f0e9');
  if(wanda){
   c.fillStyle='#e0103a';c.strokeStyle='#ff6b8e';c.lineWidth=1;c.beginPath();
   c.moveTo(-13,-15);c.lineTo(-10,-28);c.lineTo(-5,-19);c.lineTo(0,-36);c.lineTo(5,-19);c.lineTo(10,-28);c.lineTo(13,-15);c.quadraticCurveTo(0,-20,-13,-15);c.closePath();c.fill();c.stroke();
   poly(c,[[0,-22],[2,-19],[0,-16.5],[-2,-19]],'#ffb3c6');
  }
- c.fillStyle=wanda?'#ff2e5f':'#e3a03a';c.beginPath();c.arc(-7,-7,5,0,TAU);c.arc(7,-7,5,0,TAU);c.fill();
- ell(c,-7,-7,2,3.6,'#1a1420');ell(c,7,-7,2,3.6,'#1a1420');
- poly(c,[[-2.5,0],[2.5,0],[0,2.5]],'#e58a9c');
+ /* big round eyes: thin blue-grey rim (red for Wanda) around huge, always-dilated pupils */
+ [-7,7].forEach(ex=>{ell(c,ex,-6.8,6,6,'#3d3947');ell(c,ex,-7,5.4,5.4,wanda?'#ff2e5f':'#7790b2');ell(c,ex,-6.6,4.5,4.5,'#0c0a11');ell(c,ex-1.3,-8.1,1.5,1.4,'#fff');ell(c,ex+1.7,-4.6,.65,.65,'rgba(255,255,255,.75)')});
+ poly(c,[[-2.5,0],[2.5,0],[0,2.5]],'#e8a8a4');
+ c.strokeStyle='#6a6270';c.lineWidth=.55;c.lineCap='round';c.beginPath();c.moveTo(0,2.4);c.lineTo(0,3.6);c.moveTo(0,3.6);c.quadraticCurveTo(-2,5.2,-4,3.9);c.moveTo(0,3.6);c.quadraticCurveTo(2,5.2,4,3.9);c.stroke();
  c.restore();
 }
 /* Scpy, the rival tactician: a hooded figure with a glowing visor */

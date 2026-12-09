@@ -83,6 +83,8 @@ button.hot:hover{background:var(--hotHover)}
 .orbit circle,#hex path{stroke:var(--magic);transition-property:stroke;transition-duration:.6s}
 .projBase{fill:var(--projBase);stroke:var(--cyan)}
 .projGlow,.scanLine{fill:var(--cyan)}
+.scanLine{opacity:.07}
+body.chaos .scanLine{opacity:.16}
 @keyframes spin{to{transform:rotate(360deg)}}
 .float{animation:bob 5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
@@ -240,10 +242,16 @@ body.chaos .hero h1{animation:glitch 2.4s steps(2) infinite}
   </div>
 
   <div class="holo float">
-   <svg viewBox="0 0 400 420" role="img" aria-label="Rosie, a grey Scottish Fold cat, as a hologram">
+   <svg viewBox="0 0 400 420" role="img" aria-label="Rosie, a cream and grey Scottish Fold cat with big round eyes, as a hologram">
     <defs>
-     <radialGradient id="fur" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#d3d7de"/><stop offset=".6" stop-color="#aab0bb"/><stop offset="1" stop-color="#7d8492"/></radialGradient>
-     <radialGradient id="eye" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#d0801f"/></radialGradient>
+     <!-- Rosie's real colouring: warm cream-grey coat, blue-grey mask, ears, paws and tail, white chest and muzzle -->
+     <radialGradient id="furBody" cx="45%" cy="30%" r="75%"><stop offset="0" stop-color="#e8e1da"/><stop offset=".6" stop-color="#cfc7c2"/><stop offset="1" stop-color="#aea6a8"/></radialGradient>
+     <radialGradient id="furHead" cx="50%" cy="35%" r="72%"><stop offset="0" stop-color="#ebe5de"/><stop offset=".65" stop-color="#d4ccc6"/><stop offset="1" stop-color="#b4acac"/></radialGradient>
+     <radialGradient id="maskG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7e8294"/><stop offset=".62" stop-color="#8a8e9e" stop-opacity=".95"/><stop offset="1" stop-color="#8a8e9e" stop-opacity="0"/></radialGradient>
+     <linearGradient id="earG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#868b9d"/><stop offset="1" stop-color="#5d6275"/></linearGradient>
+     <linearGradient id="tailG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#868b9d"/><stop offset="1" stop-color="#5f6477"/></linearGradient>
+     <radialGradient id="irisG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#98aecb"/><stop offset=".55" stop-color="#6a82a6"/><stop offset="1" stop-color="#3b4a68"/></radialGradient>
+     <clipPath id="headClip"><ellipse cx="200" cy="196" rx="118" ry="104"/></clipPath>
      <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--cyan)" stop-opacity=".45"/><stop offset="1" style="stop-color:var(--cyan)" stop-opacity="0"/></linearGradient>
      <radialGradient id="aura" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#ff2e5f" stop-opacity=".55"/><stop offset=".6" stop-color="#c8103a" stop-opacity=".22"/><stop offset="1" stop-color="#c8103a" stop-opacity="0"/></radialGradient>
      <linearGradient id="crown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d68"/><stop offset="1" stop-color="#8a0a26"/></linearGradient>
@@ -270,11 +278,12 @@ body.chaos .hero h1{animation:glitch 2.4s steps(2) infinite}
     <g class="rosie" id="rosie" tabindex="0" role="button" aria-label="Pet Rosie">
      <!-- cape -->
      <g class="w"><path d="M96 262 C70 300 52 350 40 396 Q80 384 110 398 Q150 386 200 400 Q250 386 290 398 Q320 384 360 396 C348 350 330 300 304 262Z" fill="url(#capeG)"/><path d="M96 262 C84 300 80 340 82 390" stroke="#ff4a74" stroke-opacity=".5" stroke-width="2" fill="none"/><path d="M304 262 C316 300 320 340 318 390" stroke="#ff4a74" stroke-opacity=".5" stroke-width="2" fill="none"/></g>
-     <path d="M300 360 C370 350 372 280 330 270 C318 268 312 282 324 288 C346 300 336 334 296 338Z" fill="#8d94a1"/>
-     <ellipse cx="200" cy="320" rx="128" ry="66" fill="url(#fur)"/>
-     <ellipse cx="200" cy="336" rx="70" ry="40" fill="#c9ced6" opacity=".7"/>
-     <ellipse cx="148" cy="378" rx="30" ry="16" fill="#c5cad3"/><ellipse cx="252" cy="378" rx="30" ry="16" fill="#c5cad3"/>
-     <path d="M136 372v10M148 371v12M160 372v10M240 372v10M252 371v12M264 372v10" stroke="#8a909c" stroke-width="2" stroke-linecap="round"/>
+     <path d="M300 360 C370 350 372 280 330 270 C318 268 312 282 324 288 C346 300 336 334 296 338Z" fill="url(#tailG)"/>
+     <ellipse cx="200" cy="320" rx="128" ry="66" fill="url(#furBody)"/>
+     <ellipse cx="200" cy="338" rx="72" ry="40" fill="#f4efe8" opacity=".92"/>
+     <ellipse cx="146" cy="356" rx="24" ry="28" fill="#bfc0cb"/><ellipse cx="254" cy="356" rx="24" ry="28" fill="#bfc0cb"/>
+     <ellipse cx="148" cy="378" rx="30" ry="16" fill="#a2a4b3"/><ellipse cx="252" cy="378" rx="30" ry="16" fill="#a2a4b3"/>
+     <path d="M136 372v10M148 371v12M160 372v10M240 372v10M252 371v12M264 372v10" stroke="#767a8e" stroke-width="2" stroke-linecap="round"/>
      <!-- bodice + high collar + hex magic in paws -->
      <g class="w">
       <path d="M140 278 Q200 300 260 278 L238 312 L200 346 L162 312Z" fill="#c8173d" stroke="#ff5c80" stroke-width="1.5"/>
@@ -284,31 +293,45 @@ body.chaos .hero h1{animation:glitch 2.4s steps(2) infinite}
       <g class="pm"><circle cx="148" cy="368" r="20" fill="#ff2e5f" fill-opacity=".18" stroke="#ff2e5f" stroke-width="2" stroke-dasharray="6 5"/><path d="M148 356 q10 6 4 14 q-8 6 -12 -2" fill="none" stroke="#ff8fb0" stroke-width="2"/></g>
       <g class="pm"><circle cx="252" cy="368" r="20" fill="#ff2e5f" fill-opacity=".18" stroke="#ff2e5f" stroke-width="2" stroke-dasharray="6 5"/><path d="M252 356 q-10 6 -4 14 q8 6 12 -2" fill="none" stroke="#ff8fb0" stroke-width="2"/></g>
      </g>
-     <!-- folded ears: small, tipped forward like a cap -->
-     <path d="M104 150 C102 112 132 92 168 104 C150 112 136 128 128 150Z" fill="#8f96a3"/>
-     <path d="M296 150 C298 112 268 92 232 104 C250 112 264 128 272 150Z" fill="#8f96a3"/>
-     <path d="M118 140 C120 118 136 108 154 110 C142 118 134 128 130 142Z" fill="#d9a3ad" opacity=".8"/>
-     <path d="M282 140 C280 118 264 108 246 110 C258 118 266 128 270 142Z" fill="#d9a3ad" opacity=".8"/>
-     <ellipse cx="200" cy="196" rx="118" ry="104" fill="url(#fur)"/>
-     <path d="M170 104 Q200 92 230 104 L224 128 Q200 118 176 128Z" fill="#9aa1ad" opacity=".7"/>
-     <path d="M185 100 l4 30 M200 96 v34 M215 100 l-4 30" stroke="#7f8693" stroke-width="3" stroke-linecap="round"/>
+     <!-- white ruff and cheek fluff peeking out behind the head -->
+     <ellipse cx="200" cy="284" rx="86" ry="40" fill="#f4efe8"/>
+     <ellipse cx="116" cy="238" rx="42" ry="34" fill="#efe9e1"/><ellipse cx="284" cy="238" rx="42" ry="34" fill="#efe9e1"/>
+     <!-- folded ears: small, dark blue-grey, tipped forward like a cap, with a few fur tufts -->
+     <path d="M98 158 C88 104 128 80 174 98 C152 108 134 128 124 158Z" fill="url(#earG)"/>
+     <path d="M302 158 C312 104 272 80 226 98 C248 108 266 128 276 158Z" fill="url(#earG)"/>
+     <path d="M110 134 C114 114 134 100 158 101 M290 134 C286 114 266 100 242 101" fill="none" stroke="#9a9fb0" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+     <path d="M100 138 q-12 -3 -19 3 M102 150 q-12 1 -18 8 M300 138 q12 -3 19 3 M298 150 q12 1 18 8" fill="none" stroke="#6b7083" stroke-width="3" stroke-linecap="round"/>
+     <ellipse cx="200" cy="196" rx="118" ry="104" fill="url(#furHead)"/>
+     <g clip-path="url(#headClip)">
+      <ellipse cx="200" cy="142" rx="90" ry="44" fill="#a9acba" opacity=".6"/>
+      <path d="M200 98 V150 M178 104 Q182 130 186 156 M222 104 Q218 130 214 156 M152 118 Q158 136 162 156 M248 118 Q242 136 238 156" fill="none" stroke="#7f8394" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="150" cy="198" rx="52" ry="46" fill="url(#maskG)"/><ellipse cx="250" cy="198" rx="52" ry="46" fill="url(#maskG)"/>
+      <path d="M182 176 L218 176 L224 232 L176 232Z" fill="#8a8e9e" opacity=".92"/>
+      <ellipse cx="136" cy="262" rx="52" ry="32" fill="#f2ede6"/><ellipse cx="264" cy="262" rx="52" ry="32" fill="#f2ede6"/>
+      <ellipse cx="200" cy="270" rx="62" ry="36" fill="#f5f0e9"/>
+     </g>
      <!-- Scarlet Witch headpiece -->
      <g class="w">
       <path d="M128 140 C142 120 158 112 168 112 L156 76 L184 106 L200 46 L216 106 L244 76 L232 112 C242 112 258 120 272 140 C248 126 224 121 200 123 C176 121 152 126 128 140Z" fill="url(#crown)" stroke="#ff6b8e" stroke-width="1.5" stroke-linejoin="round"/>
       <path d="M200 104 l7 10 -7 10 -7 -10Z" fill="#ffb3c6"/>
       <path d="M200 58 L196 100" stroke="#ff9db3" stroke-opacity=".6" stroke-width="1.5"/>
      </g>
-     <ellipse cx="128" cy="232" rx="34" ry="24" fill="#c9ced6" opacity=".55"/><ellipse cx="272" cy="232" rx="34" ry="24" fill="#c9ced6" opacity=".55"/>
+     <!-- eyes: big and round, with a thin blue-grey rim and huge, always-dilated pupils -->
      <g class="eyes">
-      <circle cx="150" cy="196" r="30" fill="url(#eye)"/><circle cx="250" cy="196" r="30" fill="url(#eye)"/>
+      <circle cx="150" cy="197" r="33" fill="#3d3947"/><circle cx="250" cy="197" r="33" fill="#3d3947"/>
+      <circle cx="150" cy="196" r="30" fill="url(#irisG)"/><circle cx="250" cy="196" r="30" fill="url(#irisG)"/>
       <g class="w"><circle cx="150" cy="196" r="30" fill="#ff2e5f" fill-opacity=".8"/><circle cx="250" cy="196" r="30" fill="#ff2e5f" fill-opacity=".8"/></g>
-      <ellipse cx="150" cy="198" rx="13" ry="22" fill="#1a1420"/><ellipse cx="250" cy="198" rx="13" ry="22" fill="#1a1420"/>
-      <circle cx="141" cy="184" r="7" fill="#fff"/><circle cx="241" cy="184" r="7" fill="#fff"/>
-      <circle cx="158" cy="208" r="3" fill="#fff" opacity=".7"/><circle cx="258" cy="208" r="3" fill="#fff" opacity=".7"/>
+      <circle cx="150" cy="198" r="25" fill="#0c0a11"/><circle cx="250" cy="198" r="25" fill="#0c0a11"/>
+      <ellipse cx="141" cy="187" rx="8.5" ry="7.5" fill="#fff"/><ellipse cx="241" cy="187" rx="8.5" ry="7.5" fill="#fff"/>
+      <circle cx="159" cy="209" r="3.8" fill="#fff" opacity=".75"/><circle cx="259" cy="209" r="3.8" fill="#fff" opacity=".75"/>
      </g>
-     <path d="M190 232 h20 l-10 11Z" fill="#e58a9c"/>
-     <path d="M200 243 v8 M200 251 q-12 12 -24 2 M200 251 q12 12 24 2" fill="none" stroke="#5a5664" stroke-width="3" stroke-linecap="round"/>
-     <path d="M118 240 l-58 -8 M118 250 l-60 6 M282 240 l58 -8 M282 250 l60 6" stroke="#eef1f5" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+     <path d="M187 229 Q200 223 213 229 Q211 242 200 247 Q189 242 187 229Z" fill="#e8a8a4"/>
+     <ellipse cx="197" cy="231" rx="5.5" ry="2.4" fill="#f7d3cf" opacity=".85"/>
+     <path d="M200 247 v8 M200 255 q-12 11 -24 2 M200 255 q12 11 24 2" fill="none" stroke="#6a6270" stroke-width="2.8" stroke-linecap="round"/>
+     <g fill="none" stroke-linecap="round">
+      <path d="M122 246 l-62 -9 M122 256 l-64 7 M278 246 l62 -9 M278 256 l64 7" stroke="rgba(110,90,80,.28)" stroke-width="3.4"/>
+      <path d="M122 246 l-62 -9 M122 256 l-64 7 M278 246 l62 -9 M278 256 l64 7" stroke="#fffdf9" stroke-width="1.8" opacity=".95"/>
+     </g>
      <rect x="70" y="90" width="260" height="310" fill="url(#scan)" pointer-events="none"/>
     </g>
    </svg>
