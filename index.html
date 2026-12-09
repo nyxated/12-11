@@ -3,7 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Birthday Moxcy</title>
+<title>Rosie has something for you</title>
+<meta name="description" content="Tap the button to open your surprise. Sound on, please.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#f8f1e6">
+<link rel="canonical" href="https://nyxated.github.io/12-11/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rosie has something for you">
+<meta property="og:description" content="Tap the button to open your surprise. Sound on, please.">
+<meta property="og:url" content="https://nyxated.github.io/12-11/">
+<meta property="og:image" content="https://nyxated.github.io/12-11/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rosie the grey Scottish Fold cat and a chibi cartoon character hugging a big Click me! button">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rosie has something for you">
+<meta name="twitter:description" content="Tap the button to open your surprise. Sound on, please.">
+<meta name="twitter:image" content="https://nyxated.github.io/12-11/og.jpg">
 <meta name="claude:search" content="An interactive birthday page that starts behind a big Click me! button hugged by a grey Scottish Fold cat and a chibi character. Inside it is styled as a cozy AI console run by a cat hologram. It has a boot-up terminal with a countdown, a clickable cat, a chaos magic switch that turns the page dark crimson, a team-battler mini-game with a cinematic, and a birthday card with confetti and music. Warm cream, sage and periwinkle look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -402,6 +422,8 @@ body.chaos .hero h1{animation:glitch 2.4s steps(2) infinite}
   const open=()=>{
    if(done)return;done=true;
    g.classList.add('open');body.classList.remove('gated');body.classList.add('entered');
+   /* the tab says "Rosie has something for you" until the gate opens, then switches to the greeting */
+   document.title='Happy birthday, '+((document.getElementById('toName')||{}).textContent||'Moxcy');
    try{window.dispatchEvent(new Event('gate-open'))}catch(e){}
    setTimeout(()=>{g.hidden=true},700);
   };
@@ -833,13 +855,21 @@ if(msg)$('msg').textContent=msg;
 /* hexes on orbit ring */
 $('hexes').innerHTML=Array.from({length:6},(_,i)=>{const a=i/6*Math.PI*2,x=200+178*Math.cos(a),y=215+178*Math.sin(a);return `<use href="#hex" x="${(x-10).toFixed(1)}" y="${(y-10).toFixed(1)}" width="20" height="20"/>`}).join('');
 
-/* countdown to Dec 11, viewer's local time */
+/* countdown to Dec 11, viewer's local time.
+   After the day has passed it shows a "belated" line instead of counting down to next year, and only starts
+   counting again once the next birthday is within 60 days. The page was made for 2026, so it never shows
+   the belated line before that. Day counts use calendar days so daylight saving can't make them off by one. */
 const now0=new Date();
 let yr=now0.getFullYear(); if(now0>=new Date(yr,11,12))yr++;
 const target=new Date(yr,11,11), end=new Date(yr,11,12);
 const pad2=n=>String(n).padStart(2,'0');
+const dayNum=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;
+const daysTo=dayNum(target)-dayNum(now0);
+const daysSince=dayNum(now0)-dayNum(new Date(yr-1,11,11));
+const belated=now0>=new Date(2026,11,12)&&daysTo>60;
 function tick(){
  const n=new Date();
+ if(belated){$('count').hidden=true;$('party').hidden=false;$('party').textContent=daysSince===1?'Your birthday was yesterday. Rosie is still celebrating.':'Your birthday was '+daysSince+' days ago. Rosie is still celebrating.';return}
  if(n>=target&&n<end){$('count').hidden=true;$('party').hidden=false;$('party').textContent='It is officially your birthday. Rosie approves.';return}
  let s=Math.max(0,Math.floor((target-n)/1000));
  $('cd').textContent=Math.floor(s/86400);s%=86400;
@@ -849,7 +879,7 @@ function tick(){
 tick();const tickT=setInterval(tick,1000);
 
 /* boot terminal */
-const days=Math.ceil((target-now0)/864e5);
+const days=daysTo;
 const boot=[
  ['> booting ROSIE.OS ...',''],
  ['> loading fur_texture.grey ... ','ok','done'],
@@ -857,7 +887,7 @@ const boot=[
  ['> scanning for birthday humans ... found: '+to,''],
  ['> chaos_magic.dll ','unstable','warn'],
  ['> aram.queue --mode=mayhem --main=yuumi ','ready','done'],
- [now0>=target&&now0<end?'> birthday_protocol: ACTIVE':'> birthday_protocol: T-minus '+days+' day'+(days===1?'':'s'),'']
+ [belated?'> birthday_protocol: complete':now0>=target&&now0<end?'> birthday_protocol: ACTIVE':'> birthday_protocol: T-minus '+days+' day'+(days===1?'':'s'),'']
 ];
 const term=$('term');
 function line(t,tag,cls){const d=document.createElement('div');d.append(t);if(tag){const s=document.createElement('span');s.className=cls==='warn'?'warn':'ok';s.textContent='['+tag+']';d.append(s)}term.append(d)}
@@ -958,6 +988,8 @@ $('confBtn').addEventListener('click',confetti);
 addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY},{passive:true});
 $('chaosBtn').addEventListener('click',e=>{
  chaos=!chaos;document.body.classList.toggle('chaos',chaos);
+ /* the phone's browser bar follows the theme: cream normally, near-black in chaos mode */
+ const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=chaos?'#0c0a12':'#f8f1e6';
  e.currentTarget.textContent='Chaos magic: '+(chaos?'on':'off');e.currentTarget.setAttribute('aria-pressed',chaos);
  /* turning chaos on plays "No more mutants" (falls back to a synth swell if the clip can't load) */
  if(!(chaos&&AU.sfxOn&&ac()&&playClip()))sfx(CHAOS,'chaos',chaos);
