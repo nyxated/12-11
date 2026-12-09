@@ -4,50 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy Birthday Moxcy</title>
-<meta name="claude:search" content="An interactive birthday page styled as a futuristic AI console run by a grey Scottish Fold cat hologram. It has a boot-up terminal with a birthday countdown, a clickable cat, a one-lane arcade mini-game with random augment picks and a ride-along shield ability, an automation pipeline log, a wish generator and a closing birthday card with confetti. Dark neon look with crimson magic and cyan tech accents.">
+<meta name="claude:search" content="An interactive birthday page styled as a cozy AI console run by a grey Scottish Fold cat hologram. It has a boot-up terminal with a countdown, a clickable cat, a chaos magic switch that turns the page dark crimson, a team-battler mini-game with a cinematic, an automation log, a wish generator and a birthday card with confetti and music. Warm cream, sage and periwinkle look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a playful personal gift, one night-time sci-fi world
+/* VOICE occasion: a personal gift; cozy by default, a dark crimson world only in chaos mode
    IDEA ROSIE.OS, an AI operating system run by a grey Scottish Fold, booting up for Moxcy's birthday
-   PICTURE Rosie as a large hologram on a projector base, crimson hex rings orbiting; then the arcade lane game
-   COLOUR and TYPE void #0c0a12 ground, Rosie grey #b7bcc6, chaos crimson #ff2e5f, AI cyan #5ee6eb; Chakra Petch + Inter + JetBrains Mono
+   PICTURE Rosie as a large hologram on a projector base with orbiting hex rings; then the tactics game
+   COLOUR cozy: cream #f8f1e6, cocoa ink #3a2e28, sage #3f8f86, periwinkle #6b7fd7, lavender #9b87d6, honey #b77a1c (no reds)
+          chaos: void #0c0a12, crimson #ff2e5f, cyan-pink accents (the original night palette)
+   TYPE Fredoka (cozy) / Chakra Petch (chaos) display + Inter + JetBrains Mono
    LAYOUT laptop: terminal and countdown left, hologram right, game full width below; phone: title, hologram, countdown, terminal */
-:root{color-scheme:dark;--bg:#0c0a12;--panel:#15121d;--line:#2a2436;--ink:#ece9f2;--dim:#a39db0;--grey:#b7bcc6;--red:#ff2e5f;--red2:#9d1438;--cyan:#5ee6eb;--gold:#f0a73a}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{
+ color-scheme:light;
+ --display:"Fredoka","Inter",system-ui,sans-serif;
+ --bg:#f8f1e6;--panel:#fffaf2;--sunk:#f4ebdd;--line:#e3d5c0;--ink:#3a2e28;--dim:#74655a;--grey:#b7bcc6;
+ --cyan:#3f8f86;--hot:#6b7fd7;--hotHover:#7d8fe0;--hotGlow:rgba(107,127,215,.35);--hotInk:#fff;
+ --magic:#9b87d6;--heart:#9b87d6;--gold:#a8700f;--good:#2f8f5b;--rival:#6b7fd7;--warn:#a8700f;--red:#9b87d6;
+ --termBg:#2f2723;--termInk:#f4e7d4;--termOk:#a6dcae;--termWarn:#f0c27a;--termCursor:#a6dcd0;
+ --heroGlow:#fde6c8;--gameBg2:#f1e6d5;--cab:#fffaf2;--cabShadow:rgba(120,90,60,.22);--screen:#f3eadc;
+ --ov:rgba(250,244,234,.88);--track:#e9ddcc;--snd:rgba(255,250,242,.92);--sliderTrack:#e2d5c2;--projBase:#dde8e6;
+ --card1:#8f7fd0;--card2:#6a86c9;--cardDim:#f1edff;--cardBtnInk:#40438a;--stampSub:#e6e0ff;
+}
+/* chaos magic: the whole page drops into the dark crimson night palette */
+body.chaos{
+ color-scheme:dark;
+ --display:"Chakra Petch","Inter",system-ui,sans-serif;
+ --bg:#0c0a12;--panel:#15121d;--sunk:#0d0a14;--line:#2a2436;--ink:#ece9f2;--dim:#a39db0;
+ --cyan:#ff7aa0;--hot:#ff2e5f;--hotHover:#ff4a74;--hotGlow:rgba(255,46,95,.7);--hotInk:#fff;
+ --magic:#ff2e5f;--heart:#ff2e5f;--gold:#f0a73a;--good:#7dffa8;--rival:#ff2e5f;--warn:#ff2e5f;--red:#ff2e5f;
+ --termBg:#09070e;--termInk:#c9f7f8;--termOk:#7dffa8;--termWarn:#ff2e5f;--termCursor:#ff7aa0;
+ --heroGlow:#1d1230;--gameBg2:#120d1b;--cab:#1b1625;--cabShadow:rgba(0,0,0,.8);--screen:#07060b;
+ --ov:rgba(8,6,12,.74);--track:#0a0810;--snd:rgba(21,18,29,.85);--sliderTrack:#3a3347;--projBase:#1b2a33;
+ --card1:#a3173d;--card2:#5b0b25;--cardDim:#ffe3ea;--cardBtnInk:#5b0b25;--stampSub:#ffd0dc;
+}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;transition-property:background-color,color;transition-duration:.6s}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2{font-family:"Chakra Petch",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
 h1{font-size:clamp(36px,6vw,64px)}
 h2{font-size:clamp(28px,3.6vw,40px)}
 p{text-wrap:pretty}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 .num{font-variant-numeric:tabular-nums}
-button{font:600 15px/1 Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 18px;cursor:pointer;transition-property:transform,background-color,border-color,box-shadow;transition-duration:150ms;transition-timing-function:ease-out;touch-action:manipulation}
+button{font:600 15px/1 Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 18px;cursor:pointer;transition-property:transform,background-color,border-color,box-shadow,color;transition-duration:150ms;transition-timing-function:ease-out;touch-action:manipulation}
 button:hover{border-color:var(--cyan)}
 button:active{transform:scale(.96)}
 button:focus-visible,canvas:focus-visible,.rosie:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-button.hot{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 6px 24px -8px rgba(255,46,95,.7)}
-button.hot:hover{background:#ff4a74}
+button.hot{background:var(--hot);border-color:var(--hot);color:var(--hotInk);box-shadow:0 6px 20px -8px var(--hotGlow)}
+button.hot:hover{background:var(--hotHover)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 75% 40%,#1d1230 0%,var(--bg) 60%)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 75% 40%,var(--heroGlow) 0%,var(--bg) 60%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
 .kicker{color:var(--cyan);font-size:15px;margin:0 0 12px}
-.hero h1 .who{color:var(--red)}
+.hero h1 .who{color:var(--hot)}
 .lede{color:var(--dim);font-size:17px;max-width:46ch;margin:14px 0 22px}
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;margin-bottom:20px}
 .count div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
-.count b{display:block;font:700 clamp(26px,4vw,38px)/1 "Chakra Petch",sans-serif;font-variant-numeric:tabular-nums}
+.count b{display:block;font:700 clamp(26px,4vw,38px)/1 var(--display);font-variant-numeric:tabular-nums}
 .count span{font-size:13px;color:var(--dim)}
-.party{font:700 clamp(22px,3vw,30px)/1.15 "Chakra Petch",sans-serif;color:var(--gold);margin:0 0 18px}
-.term{background:#09070e;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:13.5px/1.7 "JetBrains Mono",monospace;color:#c9f7f8;min-height:190px;max-width:520px}
-.term .ok{color:#7dffa8}.term .warn{color:var(--red)}
-.cursor{display:inline-block;width:8px;height:15px;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.party{font:700 clamp(22px,3vw,30px)/1.15 var(--display);color:var(--gold);margin:0 0 18px}
+.term{background:var(--termBg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:13.5px/1.7 "JetBrains Mono",monospace;color:var(--termInk);min-height:190px;max-width:520px}
+.term .ok{color:var(--termOk)}.term .warn{color:var(--termWarn)}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--termCursor);vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .holo{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:center}
 .holo svg{width:100%;height:100%;display:block}
@@ -57,56 +80,59 @@ button.hot:hover{background:#ff4a74}
 @keyframes shut{50%{transform:scaleY(.08)}}
 .orbit{transform-origin:200px 215px;transform-box:view-box;animation:spin 28s linear infinite}
 .orbit.r2{animation-duration:40s;animation-direction:reverse}
+.orbit circle,#hex path{stroke:var(--magic);transition-property:stroke;transition-duration:.6s}
+.projBase{fill:var(--projBase);stroke:var(--cyan)}
+.projGlow,.scanLine{fill:var(--cyan)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .float{animation:bob 5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
-.heart{position:absolute;pointer-events:none;color:var(--red);font-size:22px;animation:up 1.4s ease-out forwards}
+.heart{position:absolute;pointer-events:none;color:var(--heart);font-size:22px;animation:up 1.4s ease-out forwards}
 @keyframes up{to{transform:translate(var(--dx),-120px) scale(1.3);opacity:0}}
 .purr{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font:600 14px "JetBrains Mono",monospace;color:var(--cyan);white-space:nowrap}
 
 /* game: Rosie's Tactics (logic lives in game.js) */
-.game{background:linear-gradient(180deg,var(--bg),#120d1b)}
+.game{background:linear-gradient(180deg,var(--bg),var(--gameBg2))}
 .game .wrap{display:grid;gap:18px;max-width:1000px}
 .game p{color:var(--dim)}
 .ghead{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
 .ghead p{margin:8px 0 0;max-width:58ch}
 .tabs{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
 .tabs button{border-color:transparent;background:transparent}
-.tabs button:hover{border-color:transparent;background:rgba(255,255,255,.05)}
-.tabs button[aria-selected=true]{background:var(--red);color:#fff}
-.cab{background:#1b1625;border:1px solid var(--line);border-radius:26px;padding:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
-.screen{position:relative;border-radius:12px;overflow:hidden;width:100%;background:#07060b}
+.tabs button:hover{border-color:transparent;background:var(--sunk)}
+.tabs button[aria-selected=true]{background:var(--hot);color:var(--hotInk)}
+.cab{background:var(--cab);border:1px solid var(--line);border-radius:26px;padding:14px;box-shadow:0 30px 60px -30px var(--cabShadow),inset 0 1px 0 rgba(255,255,255,.05)}
+.screen{position:relative;border-radius:12px;overflow:hidden;width:100%;background:var(--screen)}
 .screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cine{aspect-ratio:16/10}
-.ov{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:rgba(8,6,12,.74);text-align:center}
-.ov h3{font:700 clamp(22px,3.4vw,30px)/1.1 "Chakra Petch",sans-serif;margin:0 0 8px;text-wrap:balance}
+.ov{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:var(--ov);text-align:center}
+.ov h3{font:700 clamp(22px,3.4vw,30px)/1.1 var(--display);margin:0 0 8px;text-wrap:balance}
 .ov p{margin:0 auto 16px;color:var(--dim);max-width:44ch;text-wrap:pretty}
 .ov .row{justify-content:center}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;justify-content:flex-end}
 .hud2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:2px 4px 12px}
 .tac{display:flex;align-items:center;gap:8px;font:600 14px "JetBrains Mono",monospace;min-width:0}
 .tac.r{justify-content:flex-end}
-.hpb{flex:1 1 60px;max-width:170px;height:10px;border-radius:6px;background:#0a0810;border:1px solid var(--line);overflow:hidden}
-.hpb i{display:block;height:100%;width:100%;background:#7dffa8;transition-property:width;transition-duration:500ms;transition-timing-function:ease-out}
-.tac.r .hpb i{background:var(--red)}
-.rnd{font:700 16px "Chakra Petch",sans-serif;white-space:nowrap}
-.arena{position:relative;border-radius:12px;overflow:hidden;background:#0d0a15}
+.hpb{flex:1 1 60px;max-width:170px;height:10px;border-radius:6px;background:var(--track);border:1px solid var(--line);overflow:hidden}
+.hpb i{display:block;height:100%;width:100%;background:var(--good);transition-property:width;transition-duration:500ms;transition-timing-function:ease-out}
+.tac.r .hpb i{background:var(--rival)}
+.rnd{font:700 16px var(--display);white-space:nowrap}
+.arena{position:relative;border-radius:12px;overflow:hidden;background:var(--screen)}
 .arena canvas{display:block;width:100%;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-.banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.96);font:700 clamp(22px,4vw,34px)/1.1 "Chakra Petch",sans-serif;color:#fff;text-align:center;white-space:nowrap;padding:12px 22px;border-radius:14px;background:rgba(12,10,18,.88);border:1px solid var(--line);pointer-events:none;opacity:0;transition-property:opacity,transform;transition-duration:200ms;transition-timing-function:ease-out}
+.banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.96);font:700 clamp(22px,4vw,34px)/1.1 var(--display);color:var(--ink);text-align:center;white-space:nowrap;padding:12px 22px;border-radius:14px;background:var(--ov);border:1px solid var(--line);pointer-events:none;opacity:0;transition-property:opacity,transform;transition-duration:200ms;transition-timing-function:ease-out}
 .banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .banner small{display:block;font:600 14px Inter,sans-serif;color:var(--dim);margin-top:6px}
 .econ{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px 4px 10px;font:600 14px "JetBrains Mono",monospace}
 .econ .gold{color:var(--gold)}
 .econ .streak{color:var(--cyan)}
-.xpb{width:80px;height:8px;border-radius:5px;background:#0a0810;border:1px solid var(--line);overflow:hidden}
+.xpb{width:80px;height:8px;border-radius:5px;background:var(--track);border:1px solid var(--line);overflow:hidden}
 .xpb i{display:block;height:100%;width:0;background:var(--cyan);transition-property:width;transition-duration:250ms}
 .shop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.shop button{height:auto;min-height:104px;padding:8px 4px 8px;display:grid;justify-items:center;align-content:start;gap:3px;border-radius:12px;background:#15111f;position:relative;line-height:1.15;border-width:1.5px}
+.shop button{height:auto;min-height:104px;padding:8px 4px 8px;display:grid;justify-items:center;align-content:start;gap:3px;border-radius:12px;background:var(--sunk);position:relative;line-height:1.15;border-width:1.5px}
 .shop button canvas{width:48px;height:48px}
 .shop button b{font:600 13px Inter,sans-serif}
 .shop button .tr{font:400 12px/1.2 Inter,sans-serif;color:var(--dim);text-align:center}
 .shop button .cost{position:absolute;top:5px;right:7px;font:700 13px "JetBrains Mono",monospace;color:var(--gold)}
-.shop .t1{border-color:#6f7487}.shop .t2{border-color:#2fbf7f}.shop .t3{border-color:#4a9dff}
+.shop .t1{border-color:#9a96a8}.shop .t2{border-color:#2fa572}.shop .t3{border-color:#4a8fe8}
 .shop .gone{visibility:hidden}
 .shop button:disabled{opacity:.45;cursor:not-allowed}
 .shop button:disabled:active{transform:none}
@@ -116,7 +142,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .info{font-size:15px;color:var(--dim);margin:12px 4px 0;min-height:24px}
 .info b{color:var(--ink)}
 .traits{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.trait{display:flex;gap:6px;align-items:baseline;padding:6px 10px;border-radius:10px;background:#15111f;border:1px solid var(--line);font-size:13px;color:var(--dim)}
+.trait{display:flex;gap:6px;align-items:baseline;padding:6px 10px;border-radius:10px;background:var(--sunk);border:1px solid var(--line);font-size:13px;color:var(--dim)}
 .trait.on{border-color:var(--gold);color:var(--ink)}
 .trait b{font-family:"JetBrains Mono",monospace;color:var(--gold)}
 @media(max-width:600px){.cine{aspect-ratio:4/5}.ctrl button{flex:1 1 auto}.shop button .tr{display:none}.shop button{min-height:88px}.shop{gap:6px}.acts button{font-size:14px}}
@@ -130,34 +156,34 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .log li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;padding:8px 0;border-top:1px solid var(--line);align-items:center}
 .log code{overflow-wrap:anywhere;color:var(--ink)}
 .log .st{color:var(--dim);white-space:nowrap}
-.log li.done .st{color:#7dffa8}.log li.run .st{color:var(--gold)}
+.log li.done .st{color:var(--good)}.log li.run .st{color:var(--gold)}
 .log .dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.log li.done .dot{background:#7dffa8}.log li.run .dot{background:var(--gold)}
-.wish{font:600 18px/1.45 Inter,sans-serif;min-height:110px;padding:16px;border-radius:12px;background:#0d0a14;border:1px solid var(--line);margin-bottom:14px}
+.log li.done .dot{background:var(--good)}.log li.run .dot{background:var(--gold)}
+.wish{font:600 18px/1.45 Inter,sans-serif;min-height:110px;padding:16px;border-radius:12px;background:var(--sunk);border:1px solid var(--line);margin-bottom:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .note{font-size:13px;color:var(--dim);margin-top:10px;min-height:20px}
 
 /* card */
-.card{background:var(--red2);background:linear-gradient(160deg,#a3173d,#5b0b25)}
+.card{background:linear-gradient(160deg,var(--card1),var(--card2))}
 .card .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:center}
 .card h2{font-size:clamp(34px,5vw,56px);color:#fff}
-.msg{font-size:clamp(17px,1.8vw,20px);line-height:1.65;color:#ffe3ea;max-width:60ch;margin:16px 0}
-.sig{font:600 18px "Chakra Petch",sans-serif;color:#fff}
-.card button{background:#fff;color:#5b0b25;border-color:#fff}
-.stamp{justify-self:center;width:min(100%,300px);aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.5);display:grid;place-items:center;text-align:center;color:#fff;font:700 clamp(46px,7vw,84px)/1 "Chakra Petch",sans-serif}
-.stamp small{display:block;font:600 15px Inter,sans-serif;color:#ffd0dc;margin-top:6px}
+.msg{font-size:clamp(17px,1.8vw,20px);line-height:1.65;color:var(--cardDim);max-width:60ch;margin:16px 0}
+.sig{font:600 18px var(--display);color:#fff}
+.card button{background:#fff;color:var(--cardBtnInk);border-color:#fff}
+.stamp{justify-self:center;width:min(100%,300px);aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.55);display:grid;place-items:center;text-align:center;color:#fff;font:700 clamp(46px,7vw,84px)/1 var(--display)}
+.stamp small{display:block;font:600 15px Inter,sans-serif;color:var(--stampSub);margin-top:6px}
 footer{padding:22px max(5vw,16px);color:var(--dim);font-size:13px;text-align:center;background:var(--bg)}
 
 /* sound controls */
-.snd{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:60;display:flex;gap:4px;padding:4px;border-radius:16px;background:rgba(21,18,29,.85);border:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.snd{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:60;display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--snd);border:1px solid var(--line);box-shadow:0 6px 18px -10px var(--cabShadow);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .snd button{width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:12px;background:transparent;border-color:transparent;position:relative}
-.snd button:hover{background:rgba(255,255,255,.06);border-color:transparent}
+.snd button:hover{background:var(--sunk);border-color:transparent}
 .snd svg{width:20px;height:20px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .vol{display:flex;align-items:center;min-height:44px;padding:0 6px;cursor:pointer}
-.vol input{-webkit-appearance:none;appearance:none;width:clamp(72px,18vw,110px);height:6px;margin:0;border-radius:3px;cursor:pointer;background:linear-gradient(90deg,var(--cyan) var(--p,40%),#3a3347 var(--p,40%))}
-.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 4px rgba(0,0,0,.5)}
-.vol input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.vol input{-webkit-appearance:none;appearance:none;width:clamp(72px,18vw,110px);height:6px;margin:0;border-radius:3px;cursor:pointer;background:linear-gradient(90deg,var(--cyan) var(--p,40%),var(--sliderTrack) var(--p,40%))}
+.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.vol input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .vol input:focus-visible{outline:2px solid var(--cyan);outline-offset:6px}
 .snd button[aria-pressed=false]{opacity:.5}
 .snd button[aria-pressed=false]::after{content:"";position:absolute;width:26px;height:2px;border-radius:2px;background:var(--ink);transform:rotate(-45deg)}
@@ -170,11 +196,11 @@ body.chaos .w{opacity:1}
 
 /* chaos mode + fx */
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-.chaos-btn{margin-top:14px;border-color:var(--red);background:#1a0c14}
-body.chaos .chaos-btn{background:var(--red);color:#fff}
+.chaos-btn{margin-top:14px;border-color:var(--magic);background:var(--panel)}
+body.chaos .chaos-btn{background:var(--hot);border-color:var(--hot);color:#fff}
 body.chaos .hero h1{animation:glitch 2.4s steps(2) infinite}
-body.chaos{--cyan:#ff7aa0}
 @keyframes glitch{0%,92%{text-shadow:none;transform:none}94%{text-shadow:3px 0 var(--red),-3px 0 #5ee6eb;transform:translateX(2px)}97%{text-shadow:-2px 0 var(--red),2px 0 #5ee6eb;transform:translateX(-2px)}}
+.hero,.game,.panel,.cab,.count div,.term,.card,.tabs,.snd,.screen,.arena,footer{transition-property:background-color,border-color,color;transition-duration:.6s}
 
 @media(max-width:860px){
  .hero .wrap,.game .wrap,.ops .wrap,.card .wrap{grid-template-columns:minmax(0,1fr)}
@@ -222,13 +248,13 @@ body.chaos{--cyan:#ff7aa0}
      <radialGradient id="aura" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#ff2e5f" stop-opacity=".55"/><stop offset=".6" stop-color="#c8103a" stop-opacity=".22"/><stop offset="1" stop-color="#c8103a" stop-opacity="0"/></radialGradient>
      <linearGradient id="crown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d68"/><stop offset="1" stop-color="#8a0a26"/></linearGradient>
      <linearGradient id="capeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3153a"/><stop offset="1" stop-color="#5c0718"/></linearGradient>
-     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.3" fill="#5ee6eb" opacity=".16"/></pattern>
+     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect class="scanLine" width="4" height="1.3" opacity=".16"/></pattern>
      <symbol id="hex" viewBox="-10 -10 20 20"><path d="M0-9 7.8-4.5V4.5L0 9-7.8 4.5V-4.5Z" fill="none" stroke="#ff2e5f" stroke-width="1.6"/></symbol>
     </defs>
     <!-- projector beam + base -->
     <path d="M120 395 L60 120 L340 120 L280 395Z" fill="url(#beam)"/>
-    <ellipse cx="200" cy="398" rx="96" ry="16" fill="#1b2a33" stroke="#5ee6eb" stroke-opacity=".6"/>
-    <ellipse cx="200" cy="394" rx="70" ry="9" fill="#5ee6eb" opacity=".5"/>
+    <ellipse class="projBase" cx="200" cy="398" rx="96" ry="16" stroke-opacity=".6"/>
+    <ellipse class="projGlow" cx="200" cy="394" rx="70" ry="9" opacity=".5"/>
     <!-- chaos hex rings -->
     <g class="orbit"><circle cx="200" cy="215" r="178" fill="none" stroke="#ff2e5f" stroke-opacity=".35" stroke-dasharray="2 10"/><g id="hexes"></g></g>
     <g class="orbit r2"><circle cx="200" cy="215" r="152" fill="none" stroke="#ff2e5f" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="40 14 4 14"/></g>
@@ -296,7 +322,7 @@ body.chaos{--cyan:#ff7aa0}
   <div class="ghead">
    <div>
     <h2 id="gt">Rosie's Tactics</h2>
-    <p>First, Rosie's dream match starring his favorite champions. Then it's his turn: roll the shop, build a team, stack traits and take Player down.</p>
+    <p>First, Rosie's dream match starring his favorite champions. Then it's his turn: roll the shop, build a team, stack traits and take Scpy down.</p>
    </div>
    <div class="tabs" role="tablist" aria-label="Game mode">
     <button role="tab" id="tabCine" aria-selected="true" aria-controls="cinePanel">Cinematic</button>
@@ -318,13 +344,13 @@ body.chaos{--cyan:#ff7aa0}
    <div class="hud2 num">
     <div class="tac"><span>Rosie</span><span class="hpb"><i id="hpMe"></i></span><b id="hpMeT">100</b></div>
     <div class="rnd" id="rnd">Round 1</div>
-    <div class="tac r"><b id="hpRivT">60</b><span class="hpb"><i id="hpRiv"></i></span><span>Player</span></div>
+    <div class="tac r"><b id="hpRivT">60</b><span class="hpb"><i id="hpRiv"></i></span><span>Scpy</span></div>
    </div>
    <div class="arena">
-    <canvas id="bf" aria-label="Battlefield. Your units are on the bottom half, Player's on the top."></canvas>
+    <canvas id="bf" aria-label="Battlefield. Your units are on the bottom half, Scpy's on the top."></canvas>
     <div class="banner" id="banner" aria-live="polite"></div>
     <div class="ov" id="bfOv">
-     <div><h3 id="bfT">Rosie vs Player</h3><p id="bfP">Roll the shop for units, put them on the board, match traits, and win fights to drain Player's health to zero.</p><div class="row"><button class="hot" id="bfStart">Start match</button></div></div>
+     <div><h3 id="bfT">Rosie vs Scpy</h3><p id="bfP">Roll the shop for units, put them on the board, match traits, and win fights to drain Scpy's health to zero.</p><div class="row"><button class="hot" id="bfStart">Start match</button></div></div>
     </div>
    </div>
    <div class="econ num">
@@ -714,9 +740,11 @@ function fxLoop(t){
  if(parts.length||chaos)requestAnimationFrame(fxLoop);else{fxOn=false;fc.clearRect(0,0,FW,FH)}
 }
 function fxStart(){if(!fxOn){fxOn=true;fxLast=performance.now();requestAnimationFrame(fxLoop)}}
-const CONF=[['#ff2e5f','#b3123d'],['#5ee6eb','#2a9ea3'],['#f0a73a','#b0721c'],['#ffffff','#c9c4d4'],['#b7bcc6','#7d8492'],['#ff8fb0','#c75d7e'],['#9d7bff','#6a4fc4']];
+/* confetti colours follow the theme: cozy has no reds or pinks, chaos keeps the crimson set */
+const CONF_COZY=[['#6b7fd7','#4b5fb5'],['#9b87d6','#7663b8'],['#3f8f86','#2b6e66'],['#e6b450','#b98a2c'],['#ffffff','#d9cfc0'],['#8fc7e8','#5f9cc4'],['#a6dcae','#74b57e']];
+const CONF_CHAOS=[['#ff2e5f','#b3123d'],['#5ee6eb','#2a9ea3'],['#f0a73a','#b0721c'],['#ffffff','#c9c4d4'],['#b7bcc6','#7d8492'],['#ff8fb0','#c75d7e'],['#9d7bff','#6a4fc4']];
 function piece(x,y,vx,vy,delay){
- const [c,c2]=pick(CONF);
+ const [c,c2]=pick(chaos?CONF_CHAOS:CONF_COZY);
  return {x,y,vx,vy,delay,c,c2,life:1,r:Math.random()*6,vr:(Math.random()-.5)*.08,flip:Math.random()*6,vf:.05+Math.random()*.09,ph:Math.random()*6,sway:.4+Math.random()*.9,term:1+Math.random()*1.2,w:10+Math.random()*9,h:7+Math.random()*6,shape:pick(['rect','rect','rect','circ','ribbon'])};
 }
 function confetti(){
