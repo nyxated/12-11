@@ -64,30 +64,62 @@ button.hot:hover{background:#ff4a74}
 @keyframes up{to{transform:translate(var(--dx),-120px) scale(1.3);opacity:0}}
 .purr{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font:600 14px "JetBrains Mono",monospace;color:var(--cyan);white-space:nowrap}
 
-/* game */
+/* game: Rosie's Tactics (logic lives in game.js) */
 .game{background:linear-gradient(180deg,var(--bg),#120d1b)}
-.game .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:start}
+.game .wrap{display:grid;gap:18px;max-width:1000px}
 .game p{color:var(--dim)}
-.rules{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
-.rules li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;color:var(--dim)}
-.rules i{font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 13px "JetBrains Mono",monospace;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.ghead{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+.ghead p{margin:8px 0 0;max-width:58ch}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.tabs button{border-color:transparent;background:transparent}
+.tabs button:hover{border-color:transparent;background:rgba(255,255,255,.05)}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff}
 .cab{background:#1b1625;border:1px solid var(--line);border-radius:26px;padding:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
-.hud{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:4px 6px 12px;font:600 14px "JetBrains Mono",monospace}
-.hud .lives{color:var(--red);letter-spacing:2px}
-.meter{display:block;width:96px;flex:none;height:10px;border-radius:6px;background:#0a0810;border:1px solid var(--line);overflow:hidden}
-.meter i{display:block;height:100%;width:100%;background:var(--cyan);transition-property:width;transition-duration:100ms}
-.screen{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4;max-height:620px;width:100%;background:#07060b}
-.screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.ov{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:rgba(8,6,12,.72);text-align:center}
-.ov h3{font:700 26px/1.1 "Chakra Petch",sans-serif;margin:0 0 6px}
-.ov p{margin:0 0 16px;color:var(--dim)}
-.augs{display:grid;gap:10px;width:min(100%,340px)}
-.augs button{height:auto;padding:12px 14px;text-align:left;display:grid;gap:4px;line-height:1.3;border-color:#4a3a63;background:#1a1426}
-.augs button b{font-family:"Chakra Petch",sans-serif;font-size:17px;color:var(--gold)}
-.augs button span{font-weight:400;font-size:14px;color:var(--dim)}
-.pad{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;margin-top:12px}
-.pad button{min-height:52px;font-size:16px}
-.picked{font:13px "JetBrains Mono",monospace;color:var(--dim);margin-top:10px;min-height:20px}
+.screen{position:relative;border-radius:12px;overflow:hidden;width:100%;background:#07060b}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cine{aspect-ratio:16/10}
+.ov{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:rgba(8,6,12,.74);text-align:center}
+.ov h3{font:700 clamp(22px,3.4vw,30px)/1.1 "Chakra Petch",sans-serif;margin:0 0 8px;text-wrap:balance}
+.ov p{margin:0 auto 16px;color:var(--dim);max-width:44ch;text-wrap:pretty}
+.ov .row{justify-content:center}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;justify-content:flex-end}
+.hud2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:2px 4px 12px}
+.tac{display:flex;align-items:center;gap:8px;font:600 14px "JetBrains Mono",monospace;min-width:0}
+.tac.r{justify-content:flex-end}
+.hpb{flex:1 1 60px;max-width:170px;height:10px;border-radius:6px;background:#0a0810;border:1px solid var(--line);overflow:hidden}
+.hpb i{display:block;height:100%;width:100%;background:#7dffa8;transition-property:width;transition-duration:500ms;transition-timing-function:ease-out}
+.tac.r .hpb i{background:var(--red)}
+.rnd{font:700 16px "Chakra Petch",sans-serif;white-space:nowrap}
+.arena{position:relative;border-radius:12px;overflow:hidden;background:#0d0a15}
+.arena canvas{display:block;width:100%;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.96);font:700 clamp(22px,4vw,34px)/1.1 "Chakra Petch",sans-serif;color:#fff;text-align:center;white-space:nowrap;padding:12px 22px;border-radius:14px;background:rgba(12,10,18,.88);border:1px solid var(--line);pointer-events:none;opacity:0;transition-property:opacity,transform;transition-duration:200ms;transition-timing-function:ease-out}
+.banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.banner small{display:block;font:600 14px Inter,sans-serif;color:var(--dim);margin-top:6px}
+.econ{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px 4px 10px;font:600 14px "JetBrains Mono",monospace}
+.econ .gold{color:var(--gold)}
+.econ .streak{color:var(--cyan)}
+.xpb{width:80px;height:8px;border-radius:5px;background:#0a0810;border:1px solid var(--line);overflow:hidden}
+.xpb i{display:block;height:100%;width:0;background:var(--cyan);transition-property:width;transition-duration:250ms}
+.shop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.shop button{height:auto;min-height:104px;padding:8px 4px 8px;display:grid;justify-items:center;align-content:start;gap:3px;border-radius:12px;background:#15111f;position:relative;line-height:1.15;border-width:1.5px}
+.shop button canvas{width:48px;height:48px}
+.shop button b{font:600 13px Inter,sans-serif}
+.shop button .tr{font:400 12px/1.2 Inter,sans-serif;color:var(--dim);text-align:center}
+.shop button .cost{position:absolute;top:5px;right:7px;font:700 13px "JetBrains Mono",monospace;color:var(--gold)}
+.shop .t1{border-color:#6f7487}.shop .t2{border-color:#2fbf7f}.shop .t3{border-color:#4a9dff}
+.shop .gone{visibility:hidden}
+.shop button:disabled{opacity:.45;cursor:not-allowed}
+.shop button:disabled:active{transform:none}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.acts button{padding:0 6px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.info{font-size:15px;color:var(--dim);margin:12px 4px 0;min-height:24px}
+.info b{color:var(--ink)}
+.traits{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.trait{display:flex;gap:6px;align-items:baseline;padding:6px 10px;border-radius:10px;background:#15111f;border:1px solid var(--line);font-size:13px;color:var(--dim)}
+.trait.on{border-color:var(--gold);color:var(--ink)}
+.trait b{font-family:"JetBrains Mono",monospace;color:var(--gold)}
+@media(max-width:600px){.cine{aspect-ratio:4/5}.ctrl button{flex:1 1 auto}.shop button .tr{display:none}.shop button{min-height:88px}.shop{gap:6px}.acts button{font-size:14px}}
 
 /* ops */
 .ops .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
@@ -259,40 +291,59 @@ body.chaos{--cyan:#ff7aa0}
  </div>
 </section>
 
-<section class="game band" aria-labelledby="gt">
+<section class="game band" id="tactics" aria-labelledby="gt">
  <div class="wrap">
-  <div>
-   <h2 id="gt">Rosie's Mayhem Lane</h2>
-   <p>One lane, nonstop chaos, a random augment every few points. Built for a Yuumi main: when it gets scary, Rosie attaches to her drone and nothing can touch her.</p>
-   <ul class="rules">
-    <li><i>←→</i><span>Move with arrow keys or A/D, drag on the screen, or use the pad.</span></li>
-    <li><i>␣</i><span><b>You and Me!</b> with Space or the middle button: Rosie attaches and is untargetable for a few seconds, then it goes on cooldown.</span></li>
-    <li><i>+1</i><span>Fish are worth 1, cakes 3. Crimson hex bolts cost a life.</span></li>
-    <li><i>3</i><span>Every few points, pick 1 of 3 augments. They stack.</span></li>
-   </ul>
-   <p class="num mono" id="bestLine">Best run: 0</p>
+  <div class="ghead">
+   <div>
+    <h2 id="gt">Rosie's Tactics</h2>
+    <p>First, Rosie's dream match starring his favorite champions. Then it's his turn: roll the shop, build a team, stack traits and take Player down.</p>
+   </div>
+   <div class="tabs" role="tablist" aria-label="Game mode">
+    <button role="tab" id="tabCine" aria-selected="true" aria-controls="cinePanel">Cinematic</button>
+    <button role="tab" id="tabPlay" aria-selected="false" aria-controls="playPanel">Play it yourself</button>
+   </div>
   </div>
-  <div class="cab">
-   <div class="hud num">
-    <span>Score <b id="score">0</b></span>
-    <span class="lives" id="lives" aria-label="Lives">♥♥♥</span>
-    <span style="display:flex;gap:8px;align-items:center">Ride <span class="meter"><i id="rideBar"></i></span></span>
-   </div>
-   <div class="screen">
-    <canvas id="cv" tabindex="0" aria-label="Game screen"></canvas>
-    <div class="ov" id="ov">
-     <div><h3 id="ovT">Ready, Moxcy?</h3><p id="ovP">Queue up. Mayhem awaits.</p><button class="hot" id="startBtn">Start run</button></div>
-    </div>
-    <div class="ov" id="augOv" hidden>
-     <div style="display:grid;justify-items:center;gap:6px;width:100%"><h3>Choose an augment</h3><div class="augs" id="augs"></div></div>
+
+  <div class="cab" id="cinePanel" role="tabpanel" aria-labelledby="tabCine">
+   <div class="screen cine">
+    <canvas id="cine" aria-label="Cinematic of Rosie's dream match"></canvas>
+    <div class="ov" id="cineOv">
+     <div><h3 id="cineT">Rosie's Tactics Dream</h3><p id="cineP">Starring Yuumi, Sona, Soraka, Nami, Janna, Milio, Morgana and Heimerdinger.</p><div class="row"><button class="hot" id="cinePlay">Play the cinematic</button></div></div>
     </div>
    </div>
-   <div class="pad">
-    <button id="bL" aria-label="Move left">◀</button>
-    <button id="bR2" class="hot">You and Me!</button>
-    <button id="bR" aria-label="Move right">▶</button>
+   <div class="ctrl"><button id="cineReplay">Replay</button><button id="cineSkip">Skip to the end</button><button class="hot" id="cineGo">Play it yourself</button></div>
+  </div>
+
+  <div class="cab" id="playPanel" role="tabpanel" aria-labelledby="tabPlay" hidden>
+   <div class="hud2 num">
+    <div class="tac"><span>Rosie</span><span class="hpb"><i id="hpMe"></i></span><b id="hpMeT">100</b></div>
+    <div class="rnd" id="rnd">Round 1</div>
+    <div class="tac r"><b id="hpRivT">60</b><span class="hpb"><i id="hpRiv"></i></span><span>Player</span></div>
    </div>
-   <div class="picked" id="picked">Augments: none yet</div>
+   <div class="arena">
+    <canvas id="bf" aria-label="Battlefield. Your units are on the bottom half, Player's on the top."></canvas>
+    <div class="banner" id="banner" aria-live="polite"></div>
+    <div class="ov" id="bfOv">
+     <div><h3 id="bfT">Rosie vs Player</h3><p id="bfP">Roll the shop for units, put them on the board, match traits, and win fights to drain Player's health to zero.</p><div class="row"><button class="hot" id="bfStart">Start match</button></div></div>
+    </div>
+   </div>
+   <div class="econ num">
+    <span class="gold">Gold <b id="gold">0</b></span>
+    <span>Level <b id="lvl">2</b></span>
+    <span class="xpb"><i id="xpBar"></i></span>
+    <span id="xpT">0/2 xp</span>
+    <span>Board <b id="cap">0/2</b></span>
+    <span class="streak" id="streak"></span>
+   </div>
+   <div class="shop" id="shop" aria-label="Shop"></div>
+   <div class="acts">
+    <button id="rollBtn">Roll · 2g</button>
+    <button id="xpBtn">XP · 4g</button>
+    <button id="sellBtn" disabled>Sell</button>
+    <button class="hot" id="fightBtn">Fight!</button>
+   </div>
+   <p class="info" id="info" aria-live="polite">Tap a card to buy it. Tap a unit, then a hex or bench slot, to move it.</p>
+   <div class="traits" id="traits"></div>
   </div>
  </div>
 </section>
@@ -547,7 +598,6 @@ const clip=(s,n)=>s&&s.trim()?s.trim().slice(0,n):null;
 const to=clip(q.get('to'),30)||'Moxcy', from=clip(q.get('from'),30)||'Scpy', msg=clip(q.get('msg'),1500);
 $('toName').textContent=to;$('toName2').textContent=to;$('fromName').textContent=from;
 if(msg)$('msg').textContent=msg;
-$('ovT').textContent='Ready, '+to+'?';
 
 /* hexes on orbit ring */
 $('hexes').innerHTML=Array.from({length:6},(_,i)=>{const a=i/6*Math.PI*2,x=200+178*Math.cos(a),y=215+178*Math.sin(a);return `<use href="#hex" x="${(x-10).toFixed(1)}" y="${(y-10).toFixed(1)}" width="20" height="20"/>`}).join('');
@@ -696,161 +746,19 @@ $('chaosBtn').addEventListener('click',e=>{
  /* turning chaos on plays "No more mutants" (falls back to a synth swell if the clip can't load) */
  if(!(chaos&&AU.sfxOn&&ac()&&playClip()))sfx(CHAOS,'chaos',chaos);
  rosie.setAttribute('aria-label',chaos?'Pet Rosie, now in her Scarlet Witch outfit':'Pet Rosie');
- if(G.st!=='run')draw();
+ if(window.ROSIEGAME)ROSIEGAME.redraw();
  if(chaos&&!RM){ptr={x:FW/2,y:FH/2};fxStart()}
 });
 
-/* ---------- GAME ---------- */
-const cv=$('cv'),ctx=cv.getContext('2d');let W=300,H=400,DPR=1;
-const AUGS={
- zoomies:{n:'Zoomies',d:'Move 30% faster.'},
- lives:{n:'Nine Lives',d:'Gain 2 extra lives right now.'},
- purr:{n:'Auto-Purr',d:'Fish and cake drift toward Rosie.'},
- hex:{n:'Hex Bolt',d:'Chaos magic zaps the nearest bolt every few seconds.'},
- hop:{n:'Quick Hop',d:'You and Me! recharges 30% faster.'},
- nap:{n:'Cat Nap',d:'Everything falls 15% slower.'},
- treat:{n:'Double Treat',d:'Fish are worth 2.'},
- shield:{n:'Long Ride',d:'You and Me! lasts 1 second longer.'}
+/* ---------- hooks for game.js (Rosie's Tactics) ---------- */
+window.ROSIE={
+ sfx,tone,noise,N,J,ac,playClip,confetti,store,RM,
+ S:{FISH,CAKE,HIT,RIDE,SPARK,PICK,OVER,POP,CHAOS,ROSIE},
+ get chaos(){return chaos},
+ get sfxOn(){return AU.sfxOn}
 };
-const G={st:'idle',score:0,lives:3,t:0,objs:[],x:0,tx:null,aug:{},ride:0,cd:0,next:8,spawn:0,boltT:3,zap:null,hurt:0,dir:0,scroll:0};
-let best=+store.get('rosie-best')||0;$('bestLine').textContent='Best run: '+best;
-const lvl=k=>G.aug[k]||0;
-const RIDE_CD=()=>8*Math.pow(.7,lvl('hop'));
-const RIDE_T=()=>2.5+lvl('shield');
-
-function size(){const r=cv.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);if(G.st==='idle')poseW();if(G.st!=='run')draw()}
-function poseW(){G.objs.forEach(o=>{o.x=o.fx*W;o.y=o.fy*H});G.x=W*.42}
-const roG=new ResizeObserver(size);roG.observe(cv);
-
-function reset(){Object.assign(G,{st:'run',score:0,lives:3,t:0,objs:[],x:W/2,tx:null,aug:{},ride:0,cd:0,next:8,spawn:.6,boltT:3,zap:null,hurt:0,scroll:0});hud();$('picked').textContent='Augments: none yet'}
-function hud(){$('score').textContent=G.score;$('lives').textContent='♥'.repeat(Math.max(0,Math.min(G.lives,12)));$('lives').setAttribute('aria-label',G.lives+' lives');$('rideBar').style.width=(G.ride>0?100:Math.max(0,Math.min(100,100*(1-G.cd/RIDE_CD()))))+'%'}
-
-function spawn(){
- const r=Math.random(),cake=.08+lvl('purr')*.02;
- const type=r<cake?'cake':r<cake+.34?'fish':'bolt';
- const sp=(130+G.t*5)*Math.pow(.85,lvl('nap'))*(H/560);
- G.objs.push({type,x:24+Math.random()*(W-48),y:-20,vy:sp*(type==='bolt'?1+Math.random()*.5:.9),wob:Math.random()*6});
-}
-function ride(){if(G.st==='run'&&G.cd<=0&&G.ride<=0){G.ride=RIDE_T();G.cd=RIDE_CD();sfx(RIDE,'ride')}}
-
-function update(dt){
- G.t+=dt;G.scroll=(G.scroll+dt*60*(1+G.t/60))%40;
- const sp=W*.95*Math.pow(1.3,lvl('zoomies'));
- if(G.tx!=null){const d=G.tx-G.x;G.x+=Math.sign(d)*Math.min(Math.abs(d),sp*dt)}
- G.x+=G.dir*sp*dt;G.x=Math.max(22,Math.min(W-22,G.x));
- if(G.ride>0){G.ride-=dt;if(G.ride<=0)G.ride=0}else if(G.cd>0)G.cd-=dt;
- if(G.hurt>0)G.hurt-=dt;
- G.spawn-=dt;if(G.spawn<=0){spawn();G.spawn=Math.max(.24,.85-G.t*.012)}
- const cy=H-56;
- if(lvl('hex')){G.boltT-=dt;if(G.boltT<=0){const b=G.objs.filter(o=>o.type==='bolt'&&o.y<cy).sort((a,b)=>b.y-a.y)[0];if(b){b.dead=true;G.zap={x:b.x,y:b.y,t:.25}}G.boltT=4/lvl('hex')}}
- if(G.zap&&(G.zap.t-=dt)<=0)G.zap=null;
- for(const o of G.objs){
-  o.y+=o.vy*dt;o.wob+=dt*4;
-  if(lvl('purr')&&o.type!=='bolt'&&o.y>H*.35){o.x+=Math.sign(G.x-o.x)*Math.min(Math.abs(G.x-o.x),110*lvl('purr')*dt)}
-  if(!o.dead&&Math.abs(o.x-G.x)<28&&Math.abs(o.y-cy)<28){
-   o.dead=true;
-   if(o.type==='bolt'){if(G.ride<=0&&G.hurt<=0){G.lives--;G.hurt=1;sfx(HIT,'hit');if(G.lives<=0)return over()}}
-   else{G.score+=o.type==='cake'?3:(1+lvl('treat'));sfx(o.type==='cake'?CAKE:FISH,o.type)}
-  }
-  if(o.y>H+30)o.dead=true;
- }
- G.objs=G.objs.filter(o=>!o.dead);
- if(G.score>=G.next){G.next+=Math.round(8+G.next*.35);offer()}
- hud();
-}
-function offer(){
- G.st='aug';G.dir=0;G.tx=null;sfx(SPARK,'spark');
- const keys=Object.keys(AUGS).sort(()=>Math.random()-.5).slice(0,3);
- const box=$('augs');box.innerHTML='';
- keys.forEach(k=>{const b=document.createElement('button');const n=document.createElement('b');n.textContent=AUGS[k].n+(lvl(k)?' +'+(lvl(k)+1):'');const d=document.createElement('span');d.textContent=AUGS[k].d;b.append(n,d);
-  b.addEventListener('click',()=>{sfx(PICK,'pick');G.aug[k]=lvl(k)+1;if(k==='lives')G.lives+=2;$('augOv').hidden=true;$('picked').textContent='Augments: '+Object.entries(G.aug).map(([a,c])=>AUGS[a].n+(c>1?' x'+c:'')).join(', ');G.st='run';last=performance.now();cv.focus({preventScroll:true});requestAnimationFrame(loop)});box.append(b)});
- $('augOv').hidden=false;box.firstChild.focus({preventScroll:true});
-}
-function over(){
- G.st='over';G.dir=0;G.tx=null;sfx(OVER,'over');
- const isNew=G.score>best;
- if(isNew){best=G.score;store.set('rosie-best',best);$('bestLine').textContent='Best run: '+best}
- $('ovT').textContent=isNew?'New best: '+G.score+'!':'Defeat, but legendary';
- $('ovP').textContent='Score '+G.score+'. Rosie demands a rematch.';
- $('startBtn').textContent='Play again';$('ov').hidden=false;draw();$('startBtn').focus({preventScroll:true});
-}
-
-/* drawing */
-function cat(x,y,s,hurt){
- ctx.save();ctx.translate(x,y);ctx.scale(s,s);
- if(hurt&&Math.floor(G.hurt*12)%2)ctx.globalAlpha=.4;
- const wanda=chaos;
- if(wanda){
-  /* scarlet aura + cape behind her */
-  const au=ctx.createRadialGradient(0,2,6,0,2,44);au.addColorStop(0,'rgba(255,46,95,.5)');au.addColorStop(1,'rgba(255,46,95,0)');
-  ctx.fillStyle=au;ctx.beginPath();ctx.arc(0,2,44,0,7);ctx.fill();
-  ctx.fillStyle='#8a0f2c';ctx.beginPath();ctx.moveTo(-15,2);ctx.quadraticCurveTo(-27,16,-30,28);ctx.quadraticCurveTo(-15,24,0,29);ctx.quadraticCurveTo(15,24,30,28);ctx.quadraticCurveTo(27,16,15,2);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#c8173d';[-1,1].forEach(k=>{ctx.beginPath();ctx.moveTo(k*10,4);ctx.lineTo(k*25,-14);ctx.lineTo(k*16,6);ctx.closePath();ctx.fill()});
- }
- ctx.fillStyle='#8d94a1';ctx.beginPath();ctx.ellipse(18,8,6,14,.6,0,7);ctx.fill();
- ctx.fillStyle='#aab0bb';ctx.beginPath();ctx.ellipse(0,10,20,13,0,0,7);ctx.fill();
- if(wanda){ctx.fillStyle='#c8173d';ctx.beginPath();ctx.moveTo(-10,6);ctx.lineTo(10,6);ctx.lineTo(0,19);ctx.closePath();ctx.fill()}
- ctx.fillStyle='#8f96a3';[-1,1].forEach(k=>{ctx.beginPath();ctx.moveTo(k*15,-12);ctx.quadraticCurveTo(k*14,-24,k*4,-21);ctx.quadraticCurveTo(k*10,-17,k*11,-10);ctx.fill()});
- ctx.fillStyle='#bfc4cd';ctx.beginPath();ctx.ellipse(0,-6,18,16,0,0,7);ctx.fill();
- if(wanda){
-  /* headpiece: tall centre spike, two side spikes */
-  ctx.fillStyle='#e0103a';ctx.strokeStyle='#ff6b8e';ctx.lineWidth=1;ctx.beginPath();
-  ctx.moveTo(-13,-15);ctx.lineTo(-10,-28);ctx.lineTo(-5,-19);ctx.lineTo(0,-36);ctx.lineTo(5,-19);ctx.lineTo(10,-28);ctx.lineTo(13,-15);ctx.quadraticCurveTo(0,-20,-13,-15);ctx.closePath();ctx.fill();ctx.stroke();
-  ctx.fillStyle='#ffb3c6';ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(2,-19);ctx.lineTo(0,-16.5);ctx.lineTo(-2,-19);ctx.closePath();ctx.fill();
- }
- ctx.fillStyle=wanda?'#ff2e5f':'#e3a03a';ctx.beginPath();ctx.arc(-7,-7,5,0,7);ctx.arc(7,-7,5,0,7);ctx.fill();
- ctx.fillStyle='#1a1420';ctx.beginPath();ctx.ellipse(-7,-7,2,3.6,0,0,7);ctx.ellipse(7,-7,2,3.6,0,0,7);ctx.fill();
- ctx.fillStyle='#e58a9c';ctx.beginPath();ctx.moveTo(-2.5,0);ctx.lineTo(2.5,0);ctx.lineTo(0,2.5);ctx.fill();
- ctx.restore();
-}
-function drone(x,y){ctx.fillStyle='#5ee6eb';ctx.beginPath();ctx.ellipse(x,y,20,6,0,0,7);ctx.fill();ctx.fillStyle='#0c0a12';ctx.beginPath();ctx.arc(x,y-1,3.5,0,7);ctx.fill();ctx.strokeStyle='rgba(94,230,235,.5)';ctx.beginPath();ctx.moveTo(x-12,y+5);ctx.lineTo(x-20,y+28);ctx.moveTo(x+12,y+5);ctx.lineTo(x+20,y+28);ctx.stroke()}
-function fish(o){ctx.save();ctx.translate(o.x,o.y);ctx.rotate(Math.sin(o.wob)*.25);ctx.fillStyle='#5ee6eb';ctx.beginPath();ctx.ellipse(0,0,11,6,0,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(9,0);ctx.lineTo(17,-6);ctx.lineTo(17,6);ctx.fill();ctx.fillStyle='#0c0a12';ctx.beginPath();ctx.arc(-5,-1,1.6,0,7);ctx.fill();ctx.restore()}
-function cake(o){ctx.save();ctx.translate(o.x,o.y);ctx.fillStyle='#f6c7d3';ctx.fillRect(-12,-4,24,13);ctx.fillStyle='#ff2e5f';ctx.fillRect(-12,-6,24,4);ctx.fillStyle='#fff';ctx.fillRect(-1,-15,2,9);ctx.fillStyle='#f0a73a';ctx.beginPath();ctx.ellipse(0,-17,2.4,3.6+Math.sin(o.wob*2),0,0,7);ctx.fill();ctx.restore()}
-function bolt(o){ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.wob);ctx.strokeStyle='rgba(255,46,95,.35)';ctx.lineWidth=6;hexPath(14);ctx.stroke();ctx.strokeStyle='#ff2e5f';ctx.lineWidth=2.5;hexPath(10);ctx.stroke();ctx.fillStyle='#ff8fb0';ctx.beginPath();ctx.arc(0,0,3.5,0,7);ctx.fill();ctx.restore()}
-function hexPath(r){ctx.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath()}
-function draw(){
- const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#120c1f');g.addColorStop(1,'#07060b');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- ctx.fillStyle='#1a1528';ctx.fillRect(10,0,W-20,H);
- ctx.strokeStyle='rgba(94,230,235,.10)';ctx.lineWidth=1;
- for(let y=-40+G.scroll;y<H;y+=40){ctx.beginPath();ctx.moveTo(W/2-18,y);ctx.lineTo(W/2,y+12);ctx.lineTo(W/2+18,y);ctx.stroke()}
- ctx.fillStyle='#ff2e5f';ctx.fillRect(8,0,3,H);ctx.fillRect(W-11,0,3,H);
- ctx.fillStyle='rgba(255,46,95,.12)';ctx.fillRect(11,0,10,H);ctx.fillRect(W-21,0,10,H);
- for(const o of G.objs)(o.type==='fish'?fish:o.type==='cake'?cake:bolt)(o);
- if(G.zap){ctx.strokeStyle='#ff8fb0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(G.x,H-80);ctx.lineTo(G.zap.x,G.zap.y);ctx.stroke()}
- const cy=H-56,riding=G.ride>0;
- if(riding){ctx.strokeStyle='rgba(94,230,235,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(G.x,cy,34,0,7);ctx.stroke();ctx.fillStyle='rgba(94,230,235,.10)';ctx.fill();drone(G.x,cy-46)}
- cat(G.x,cy,1.05,G.hurt>0);
-}
-let last=0;
-function loop(t){if(G.st!=='run')return;const dt=Math.max(0,Math.min(.05,(t-last)/1000||0));last=t;update(dt);if(G.st==='run'){draw();requestAnimationFrame(loop)}}
-function start(){sfx(PICK,'pick');reset();$('ov').hidden=true;last=performance.now();cv.focus({preventScroll:true});requestAnimationFrame(loop)}
-$('startBtn').addEventListener('click',start);
-
-/* idle poster frame */
-G.objs=[{type:'bolt',fx:.3,fy:.3,wob:.4},{type:'fish',fx:.7,fy:.45,wob:0},{type:'cake',fx:.45,fy:.62,wob:1},{type:'bolt',fx:.78,fy:.18,wob:1.2}];
-G.ride=1;
-
-/* controls */
-const keyDir={ArrowLeft:-1,a:-1,A:-1,ArrowRight:1,d:1,D:1};
-const held=new Set();
-addEventListener('keydown',e=>{
- if(G.st!=='run')return;
- if(e.key in keyDir){held.add(e.key);G.tx=null;G.dir=Math.sign([...held].reduce((s,k)=>s+keyDir[k],0));e.preventDefault()}
- else if(e.key===' '){ride();e.preventDefault()}
-});
-addEventListener('keyup',e=>{if(e.key in keyDir){held.delete(e.key);G.dir=Math.sign([...held].reduce((s,k)=>s+keyDir[k],0))}});
-cv.addEventListener('pointerdown',e=>{if(G.st!=='run')return;cv.setPointerCapture(e.pointerId);G.tx=e.clientX-cv.getBoundingClientRect().left});
-cv.addEventListener('pointermove',e=>{if(G.st==='run'&&e.buttons)G.tx=e.clientX-cv.getBoundingClientRect().left});
-cv.addEventListener('pointerup',()=>{G.tx=null});
-cv.addEventListener('pointercancel',()=>{G.tx=null});
-function holdBtn(b,d){
- const on=e=>{e.preventDefault();G.tx=null;G.dir=d};const off=()=>{if(G.dir===d)G.dir=0};
- b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);
-}
-holdBtn($('bL'),-1);holdBtn($('bR'),1);
-$('bR2').addEventListener('click',ride);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){held.clear();G.dir=0}});
 }
 </script>
+<script src="game.js"></script>
 </body>
 </html>
