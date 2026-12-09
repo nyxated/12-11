@@ -220,6 +220,9 @@ body.entered .hero{animation:enter .9s ease-out both}
 @keyframes gflick{50%{transform:rotate(-7deg)}}
 @keyframes gsway{50%{transform:rotate(2.4deg)}}
 @keyframes gsway2{50%{transform:rotate(1.1deg)}}
+.gFly{transform-box:fill-box;transform-origin:50% 100%;animation:gwisp 3.4s ease-in-out infinite}
+.gFly:nth-child(2){animation-delay:-1.1s}.gFly:nth-child(3){animation-delay:-2.2s}
+@keyframes gwisp{50%{transform:rotate(5deg)}}
 
 /* wanda mode */
 .w{opacity:0;transition-property:opacity;transition-duration:.8s;transition-timing-function:ease}
@@ -262,6 +265,7 @@ body.chaos .hero h1{animation:glitch 2.4s steps(2) infinite}
    <linearGradient id="gHoodie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d5c73"/><stop offset="1" stop-color="#403f4e"/></linearGradient>
    <clipPath id="gHeadClip"><ellipse cx="200" cy="196" rx="118" ry="104"/></clipPath>
    <clipPath id="gMouthClip"><path d="M-12 32 Q0 36 12 32 Q10 47 0 47 Q-10 47 -12 32Z"/></clipPath>
+   <clipPath id="gFace"><ellipse cx="0" cy="12" rx="58" ry="50"/></clipPath>
    <path id="gStar" d="M0-9 L2.6-2.6 L9 0 L2.6 2.6 L0 9 L-2.6 2.6 L-9 0 L-2.6-2.6Z"/>
   </defs>
 
@@ -309,9 +313,10 @@ body.chaos .hero h1{animation:glitch 2.4s steps(2) infinite}
     <path d="M-64 112 C-66 78 -44 58 0 58 C44 58 66 78 64 112Z" fill="url(#gHoodie)" stroke="#2a2330" stroke-width="3.5" stroke-linejoin="round"/>
     <path d="M-28 60 Q0 82 28 60" fill="none" stroke="#ece8f2" stroke-width="9" stroke-linecap="round"/>
     <g class="gHeadR">
-     <!-- hair, back layer: a flicking tuft and a full rounded volume with side locks flowing down behind the ears -->
-     <g class="gAhoge"><path d="M-8 -88 C-14 -106 4 -118 24 -108 C12 -106 8 -98 8 -88Z" fill="#1d1b24" stroke="#2a2330" stroke-width="3" stroke-linejoin="round"/></g>
-     <path d="M0 -92 C50 -92 88 -58 82 -6 C80 10 84 24 82 34 C82 42 86 46 92 48 C82 50 74 44 70 36 C66 30 62 28 58 26 L-58 26 C-64 30 -72 30 -80 22 C-86 14 -84 4 -84 -6 C-90 -58 -50 -92 0 -92Z" fill="#1d1b24" stroke="#2a2330" stroke-width="3.5" stroke-linejoin="round"/>
+     <!-- hair, back layer (modelled on the user's own hair): flyaway strands, a flicking tuft, and a big soft dome that is fuller on the left -->
+     <g fill="none" stroke="#1d1b24" stroke-width="1.8" stroke-linecap="round"><path class="gFly" d="M-24 -78C-32 -84 -34 -92 -30 -98"/><path class="gFly" d="M-6 -80C-4 -90 4 -95 12 -93"/><path class="gFly" d="M30 -70C38 -76 46 -76 52 -72"/></g>
+     <g class="gAhoge"><path d="M-12 -75C-14 -86 -28 -92 -34 -90Q-12 -92 -4 -84Q0 -80 6 -78Z" fill="#1d1b24" stroke="#2a2330" stroke-width="3.5" stroke-linejoin="round"/></g>
+     <path d="M-64 28C-73 12 -75 -8 -69 -26C-67 -42 -57 -56 -43 -64C-37 -72 -24 -77 -12 -75C-6 -77 0 -78 6 -78C18 -80 36 -72 47 -60C58 -49 64 -32 62 -12C62 -2 64 8 62 16L50 20L-50 20Z" fill="#1d1b24" stroke="#2a2330" stroke-width="3.5" stroke-linejoin="round"/>
      <ellipse cx="-58" cy="16" rx="9" ry="12" fill="url(#gSkin)" stroke="#2a2330" stroke-width="3"/>
      <ellipse cx="58" cy="16" rx="9" ry="12" fill="url(#gSkin)" stroke="#2a2330" stroke-width="3"/>
      <circle cx="59" cy="32" r="4.4" fill="#f2c14e" stroke="#2a2330" stroke-width="2"/>
@@ -327,20 +332,20 @@ body.chaos .hero h1{animation:glitch 2.4s steps(2) infinite}
      <path d="M-12 32 Q0 36 12 32 Q10 47 0 47 Q-10 47 -12 32Z" fill="#5a2a36"/>
      <g clip-path="url(#gMouthClip)"><rect x="-14" y="30" width="28" height="5" fill="#fff"/><ellipse cx="0" cy="45" rx="6.5" ry="4" fill="#f28ea0"/></g>
      <path d="M-12 32 Q0 36 12 32 Q10 47 0 47 Q-10 47 -12 32Z" fill="none" stroke="#2a2330" stroke-width="2.6" stroke-linejoin="round"/>
-     <!-- hair, front layer: the crown, a side-swept fringe of swooping locks, a long flowing lock over the ear, glossy highlights -->
-     <path d="M-66 -2 C-80 -58 -42 -92 0 -92 C46 -92 84 -58 68 -2 C66 -16 60 -28 50 -38 C30 -44 -20 -44 -46 -38 C-58 -30 -64 -16 -66 -2Z" fill="#1d1b24" stroke="#2a2330" stroke-width="3.5" stroke-linejoin="round"/>
-     <g class="gFringe">
-      <path d="M8 -46 C8 -32 -6 -22 -26 -17 C-18 -24 -12 -34 -12 -46Z" fill="#1d1b24"/>
-      <path d="M-10 -46 C-10 -32 -30 -24 -50 -18 C-44 -26 -36 -36 -36 -46Z" fill="#1d1b24"/>
-      <path d="M-34 -46 C-36 -34 -52 -24 -68 -12 C-62 -24 -58 -36 -58 -46Z" fill="#1d1b24"/>
-      <path d="M8 -46 C10 -32 22 -22 34 -17 C30 -26 28 -36 28 -46Z" fill="#1d1b24"/>
-      <path d="M28 -46 C30 -32 44 -24 56 -18 C54 -26 52 -36 52 -46Z" fill="#1d1b24"/>
+     <!-- hair, front layer: a soft shadow under the fringe, the crown, a big side-swept fringe, a side lock, strand lines and a glossy sheen -->
+     <g clip-path="url(#gFace)"><path d="M30 -44C28 -32 20 -26 10 -24C4 -22 0 -18 -6 -12Q-8 -18 -16 -20C-26 -20 -34 -14 -44 -8C-46 -18 -48 -30 -52 -40C-40 -48 -6 -50 30 -44Z" fill="#8a5a4a" opacity=".2" transform="translate(0 5)"/></g>
+     <path d="M-62 -6C-68 -26 -58 -46 -40 -54C-22 -62 24 -60 42 -50C58 -40 62 -22 58 -2L54 -8C52 -18 46 -26 38 -30C16 -36 -18 -36 -40 -30C-50 -26 -54 -16 -56 -6Z" fill="#1d1b24"/>
+     <g class="gFringe" fill="#1d1b24">
+      <path d="M30 -44C28 -32 20 -26 10 -24C4 -22 0 -18 -6 -12Q-8 -18 -16 -20C-26 -20 -34 -14 -44 -8C-46 -18 -48 -30 -52 -40C-40 -48 -6 -50 30 -44Z"/>
+      <path d="M30 -44C36 -34 46 -26 54 -16C56 -28 56 -38 54 -46Z"/>
+      <path d="M22 -40C14 -34 8 -30 2 -26C-6 -22 -12 -16 -12 -12M-4 -40C-12 -34 -22 -30 -30 -24C-38 -18 -44 -14 -48 -10M42 -38C46 -30 50 -24 52 -18" fill="none" stroke="#4a4766" stroke-width="1.8" stroke-linecap="round"/>
      </g>
-     <g class="gLockL"><path d="M-44 -40 C-72 -38 -88 -6 -85 18 C-84 30 -80 38 -74 44 C-70 48 -68 46 -70 42 C-70 36 -66 28 -64 20 C-60 8 -56 -10 -46 -24 C-48 -30 -48 -36 -44 -40Z" fill="#1d1b24" stroke="#2a2330" stroke-width="3" stroke-linejoin="round"/></g>
-     <path d="M-6 -88 C-10 -70 -14 -56 -20 -44 M-30 -84 C-36 -68 -44 -56 -52 -44 M22 -90 C26 -72 32 -58 40 -46 M46 -78 C50 -66 54 -56 58 -46" fill="none" stroke="#3b3951" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
-     <path d="M-50 -62 C-34 -84 10 -90 38 -76" fill="none" stroke="#7a789c" stroke-opacity=".55" stroke-width="5.5" stroke-linecap="round"/>
-     <path d="M-60 -40 C-58 -52 -54 -58 -48 -62" fill="none" stroke="#7a789c" stroke-opacity=".35" stroke-width="3.5" stroke-linecap="round"/>
-     <path d="M-76 2 C-78 12 -76 22 -72 32" fill="none" stroke="#6b6990" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+     <g class="gLockL">
+      <path d="M-62 -24C-68 -6 -64 10 -56 26C-54 14 -52 2 -48 -8C-46 -20 -46 -30 -48 -38Z" fill="#1d1b24"/>
+      <path d="M-50 -30C-54 -18 -54 -6 -50 6" fill="none" stroke="#4a4766" stroke-width="1.8" stroke-linecap="round"/>
+     </g>
+     <path d="M56 -20C62 -8 62 6 58 18C54 8 52 -4 50 -14Z" fill="#1d1b24"/>
+     <path d="M-44 -54Q-8 -76 32 -56Q-8 -62 -44 -54Z" fill="#7a789c" opacity=".5"/>
     </g>
    </g>
   </g>
